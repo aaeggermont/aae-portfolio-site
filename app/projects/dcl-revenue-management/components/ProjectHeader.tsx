@@ -5,11 +5,12 @@ import { Box, Stack, Typography } from "@mui/material";
 
 import {
   LAYOUT_DIMENSIONS,
-  PROJECT_HEADER_EXTRA_TOP_PADDING,
-  PROJECT_HEADER_NAV_CLEARANCE,
 } from "@/app/projects/dcl-revenue-management/layoutConfig";
-import { titleTypeSx } from "@/app/projects/dcl-revenue-management/typography";
-import type { DclRevenueManagementDataProjectDocument } from "@/scripts/dcl-revenue-management.data";
+import { DCL_COLORS, dclType } from "@/app/projects/dcl-revenue-management/typography";
+import {
+  dclRevenueManagementDataProject,
+  type DclRevenueManagementDataProjectDocument,
+} from "@/scripts/dcl-revenue-management.data";
 import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 import ProjectImage from "@/lib/media/ProjectImage";
 
@@ -18,10 +19,7 @@ type ProjectHeaderProps = {
   onReady?: () => void;
 };
 
-/**
- * Full-bleed illustrated banner hero with Maven Pro title / subtitle overlay
- * matching the DCL RMS mockup (upper-left on the sky).
- */
+/** Full-bleed wave hero with copy overlay + metadata row (Role / Year / Team). */
 export default function ProjectHeader({ data, onReady }: ProjectHeaderProps) {
   const bannerRef = useRef<HTMLDivElement | null>(null);
   const reportedReadyRef = useRef(false);
@@ -31,6 +29,11 @@ export default function ProjectHeader({ data, onReady }: ProjectHeaderProps) {
     reportedReadyRef.current = true;
     onReady?.();
   }, [onReady]);
+
+  const safeData =
+    data && typeof data.banner?.objectPath === "string"
+      ? data
+      : dclRevenueManagementDataProject.projectHeader;
 
   useEffect(() => {
     reportedReadyRef.current = false;
@@ -74,9 +77,9 @@ export default function ProjectHeader({ data, onReady }: ProjectHeaderProps) {
         img.removeEventListener("error", reportReady);
       }
     };
-  }, [data.banner.objectPath, reportReady]);
+  }, [safeData.banner.objectPath, reportReady]);
 
-  const { banner, title, subtitle } = data;
+  const { banner, kicker, title, subtitle, metadata } = safeData;
 
   return (
     <Box
@@ -92,72 +95,134 @@ export default function ProjectHeader({ data, onReady }: ProjectHeaderProps) {
         bgcolor: "#FFFFFF",
       }}
     >
-      <Box
-        ref={bannerRef}
-        sx={{
-          position: "relative",
-          width: "100%",
-          maxWidth: LAYOUT_DIMENSIONS.desktop.maxWidth,
-          mx: "auto",
-          lineHeight: 0,
-          "& img": {
-            width: "100%",
-            height: "auto",
-            display: "block",
-          },
-        }}
-      >
-        <ProjectImage
-          objectPath={banner.objectPath}
-          alt={banner.alt}
-          width={banner.width}
-          height={banner.height}
-          priority
-          sizes="(max-width: 1260px) 100vw, 1260px"
-          style={{
-            width: "100%",
-            height: "auto",
-            objectFit: "contain",
-          }}
-        />
-
-        <Stack
-          component="header"
-          spacing={{ xs: 0.5, md: 0.75 }}
-          alignItems={{ xs: "center", md: "flex-start" }}
+      <Box sx={{ width: "100%" }}>
+        <Box
+          ref={bannerRef}
           sx={{
-            position: "absolute",
-            zIndex: 1,
-            top: {
-              // Mobile: 20% higher than the shared +10% offset → net −10% of banner height.
-              xs: `calc(${PROJECT_HEADER_NAV_CLEARANCE.mobile} + ${PROJECT_HEADER_EXTRA_TOP_PADDING.mobile} - 10%)`,
-              md: `calc(${PROJECT_HEADER_NAV_CLEARANCE.tablet} + ${PROJECT_HEADER_EXTRA_TOP_PADDING.tablet} + 10%)`,
-              lg: `calc(${PROJECT_HEADER_NAV_CLEARANCE.desktop} + ${PROJECT_HEADER_EXTRA_TOP_PADDING.desktop} + 10%)`,
-            },
-            left: {
-              xs: LAYOUT_DIMENSIONS.mobile.margin,
-              md: LAYOUT_DIMENSIONS.tablet.margin,
-              lg: LAYOUT_DIMENSIONS.desktop.margin,
-            },
-            right: {
-              xs: LAYOUT_DIMENSIONS.mobile.margin,
-              md: "auto",
-            },
-            maxWidth: { xs: "100%", md: 560, lg: 640 },
-            textAlign: { xs: "center", md: "left" },
-            pointerEvents: "none",
-            [breakpointMediaQuery.desktopUp]: {
-              left: LAYOUT_DIMENSIONS.desktop.margin,
+            position: "relative",
+            width: "100%",
+            minHeight: { xs: 420, md: 520, lg: 600 },
+            overflow: "hidden",
+            lineHeight: 0,
+            "& img": {
+              width: "100%",
+              height: "100%",
+              display: "block",
             },
           }}
         >
-          <Typography component="h1" sx={titleTypeSx("heroTitle")}>
-            {title}
-          </Typography>
-          <Typography component="p" sx={titleTypeSx("heroSubtitle")}>
-            {subtitle}
-          </Typography>
-        </Stack>
+          <ProjectImage
+            objectPath={banner.objectPath}
+            alt={banner.alt}
+            width={banner.width}
+            height={banner.height}
+            priority
+            fill
+            sizes="100vw"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center top",
+            }}
+          />
+
+          <Stack
+            component="header"
+            spacing={0}
+            alignItems={{ xs: "center", md: "flex-start" }}
+            sx={{
+              position: "absolute",
+              zIndex: 1,
+              // Vertically center the hero copy block in the wave section.
+              top: "50%",
+              transform: "translateY(-50%)",
+              left: {
+                xs: LAYOUT_DIMENSIONS.mobile.margin,
+                md: "clamp(120px, 16vw, 170px)",
+                lg: "clamp(130px, 16vw, 190px)",
+              },
+              right: {
+                xs: LAYOUT_DIMENSIONS.mobile.margin,
+                md: "auto",
+              },
+              maxWidth: { xs: "100%", md: 620, lg: 700 },
+              textAlign: { xs: "center", md: "left" },
+              pointerEvents: "none",
+              [breakpointMediaQuery.desktopUp]: {
+                left: LAYOUT_DIMENSIONS.desktop.margin,
+              },
+            }}
+          >
+            <Typography
+              component="p"
+              sx={{
+                ...dclType.heroEyebrow,
+                mb: { xs: 1, md: 1.5 },
+              }}
+            >
+              {kicker}
+            </Typography>
+            <Typography
+              component="h1"
+              sx={{
+                ...dclType.heroTitle,
+                mb: { xs: 1, md: 1.5 },
+              }}
+            >
+              {title}
+            </Typography>
+            <Typography
+              component="p"
+              sx={{
+                ...dclType.heroSubtitle,
+              }}
+            >
+              {subtitle}
+            </Typography>
+          </Stack>
+        </Box>
+
+        <Box sx={{ py: { xs: 3, md: 4 }, backgroundColor: "#FFFFFF" }}>
+          <Box
+            sx={{
+              width: "100%",
+              maxWidth: LAYOUT_DIMENSIONS.desktop.maxWidth,
+              mx: "auto",
+              px: {
+                xs: LAYOUT_DIMENSIONS.mobile.margin,
+                md: LAYOUT_DIMENSIONS.tablet.margin,
+                lg: LAYOUT_DIMENSIONS.desktop.margin,
+              },
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+              gap: { xs: 2.5, md: 4, lg: 6 },
+            }}
+          >
+            {metadata.map((item) => (
+              <Box key={item.label}>
+                <Typography
+                  component="p"
+                  sx={{
+                    ...dclType.metadataLabel,
+                    mb: 1,
+                  }}
+                >
+                  {item.label}
+                </Typography>
+                <Typography
+                  component="p"
+                  sx={{
+                    ...dclType.metadataValue,
+                    color: DCL_COLORS.primaryNavy,
+                  }}
+                >
+                  {item.value}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        </Box>
       </Box>
     </Box>
   );
