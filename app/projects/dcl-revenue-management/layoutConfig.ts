@@ -12,9 +12,9 @@ import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
  * - `desktop` -> 1024px +
  */
 export const SECTION_GAPS = {
-  mobile: "3rem",
-  tablet: "5rem",
-  desktop: "8rem",
+  mobile: "2.5rem",
+  tablet: "3rem",
+  desktop: "4rem",
 } as const;
 
 /** Responsive `rowGap` sx for stacks of major page sections (uses `SECTION_GAPS`). */
@@ -48,8 +48,8 @@ export const FULL_BLEED_BAND_PADDINGS = {
  */
 export const LAYOUT_DIMENSIONS = {
   mobile: { maxWidth: "none", margin: "16px" },
-  tablet: { maxWidth: "1024px", margin: "40px" },
-  desktop: { maxWidth: "1260px", margin: "80px" },
+  tablet: { maxWidth: "1200px", margin: "32px" },
+  desktop: { maxWidth: "1200px", margin: "40px" },
 } as const;
 
 /** Shared background for intro / overview preview sections — continues from banner wave into white. */
@@ -93,23 +93,21 @@ export const PANEL_CONTENT_MAX_WIDTH_PX = getUsableLayoutWidth("desktop");
 /**
  * Narrative paragraph measure for Challenge / snapshot / about sections.
  *
- * Desktop: 920px (design target).
- * Tablet / mobile scale from the same share of usable layout width
- * (`920 / 1100 ≈ 84%` of desktop usable `1260 − 2×80`):
- * - tablet usable `1024 − 2×40` → ≈790px
- * - mobile: full content column (`100%`) with 16px side margins
+ * Desktop and tablet: 800px narrative measure.
+ * Mobile: full content column (`100%`) with 16px side margins.
  */
 export const OVERVIEW_PARAGRAPH_MAX_WIDTH = {
   mobile: "100%",
-  tablet: "790px",
-  desktop: "920px",
+  tablet: "100%",
+  desktop: "100%",
 } as const;
 
 /** Centered max-width for overview body copy. */
 export const overviewParagraphMaxWidthSx: SxProps<Theme> = {
   width: "100%",
   maxWidth: OVERVIEW_PARAGRAPH_MAX_WIDTH.mobile,
-  mx: "auto",
+  ml: 0,
+  mr: 0,
   [breakpointMediaQuery.tabletUp]: {
     maxWidth: OVERVIEW_PARAGRAPH_MAX_WIDTH.tablet,
   },
