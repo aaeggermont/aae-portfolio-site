@@ -15,6 +15,16 @@ import ProjectAccessGate from "@/lib/access/ProjectAccessGate";
 import { useLoadingSplash } from "@/lib/loadingSplash/useLoadingSplash";
 import { dclRevenueManagementDataProject } from "@/scripts/dcl-revenue-management.data";
 
+function hasDclHeaderShape(
+  project: unknown,
+): project is DclRevenueManagementProjectDocument {
+  if (!project || typeof project !== "object") return false;
+  const candidate = project as {
+    projectHeader?: { banner?: { objectPath?: unknown } };
+  };
+  return typeof candidate.projectHeader?.banner?.objectPath === "string";
+}
+
 function DclRevenueManagementRouteContent() {
   const [project, setProject] = useState<DclRevenueManagementProjectDocument | null>(
     null,
@@ -48,7 +58,14 @@ function DclRevenueManagementRouteContent() {
 
     const unsubscribe = subscribeDclRevenueManagementProject(
       (projectFromDb) => {
-        setProject(projectFromDb);
+        if (hasDclHeaderShape(projectFromDb)) {
+          setProject(projectFromDb);
+        } else {
+          console.warn(
+            "[dcl-revenue-management] Firestore doc shape mismatch; using local fallback data.",
+          );
+          setProject(dclRevenueManagementDataProject);
+        }
         setHasError(false);
         ready.resolve();
       },
