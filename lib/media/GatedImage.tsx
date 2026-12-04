@@ -112,6 +112,7 @@ export default function GatedImage({
   const missingIntrinsicSize = !isFill && (!width || !height);
   const showFullViewportLoadingOverlay =
     fullViewportLoading && !err && (!url || !imageReady);
+  const isSvgAsset = objectPath.toLowerCase().endsWith(".svg");
 
   const mergedImageStyle: React.CSSProperties = {
     objectFit: "contain",
@@ -131,19 +132,44 @@ export default function GatedImage({
         </Typography>
       )
     ) : (
-      <Image
-        src={url}
-        alt={alt}
-        {...(isFill ? { fill: true } : { width, height })}
-        className={className}
-        style={mergedImageStyle}
-        sizes={sizes}
-        priority={priority}
-        unoptimized
-        onLoadingComplete={() => {
-          if (fullViewportLoading) setImageReady(true);
-        }}
-      />
+      <>
+        {isSvgAsset ? (
+          <Box
+            component="img"
+            src={url}
+            alt={alt}
+            className={className}
+            sx={{
+              position: isFill ? "absolute" : "static",
+              inset: isFill ? 0 : "auto",
+              width: isFill ? "100%" : width,
+              height: isFill ? "100%" : height,
+              maxWidth: isFill ? "100%" : undefined,
+              maxHeight: isFill ? "100%" : undefined,
+              objectFit: "contain",
+              display: "block",
+              ...((mergedImageStyle as unknown as Record<string, unknown>) ?? {}),
+            }}
+            onLoad={() => {
+              if (fullViewportLoading) setImageReady(true);
+            }}
+          />
+        ) : (
+          <Image
+            src={url}
+            alt={alt}
+            {...(isFill ? { fill: true } : { width, height })}
+            className={className}
+            style={mergedImageStyle}
+            sizes={sizes}
+            priority={priority}
+            unoptimized
+            onLoadingComplete={() => {
+              if (fullViewportLoading) setImageReady(true);
+            }}
+          />
+        )}
+      </>
     );
 
   const handleSignInAgain = React.useCallback(() => {
@@ -153,7 +179,8 @@ export default function GatedImage({
   return (
     <Box
       sx={{
-        position: "relative",
+        position: isFill ? "absolute" : "relative",
+        inset: isFill ? 0 : undefined,
         width: isFill ? "100%" : undefined,
         height: isFill ? "100%" : undefined,
       }}
