@@ -13,7 +13,15 @@ import { createProjectHeaderReadyGate } from "@/app/projects/dcl-revenue-managem
 import { LandingSplash } from "@/components/LandingSplash/LandingSplash";
 import ProjectAccessGate from "@/lib/access/ProjectAccessGate";
 import { useLoadingSplash } from "@/lib/loadingSplash/useLoadingSplash";
-import { dclRevenueManagementDataProject } from "@/scripts/dcl-revenue-management.data";
+import {
+  DCL_RMS_FULL_PROJECT_ID,
+  DCL_RMS_FULL_PROJECT_KEY,
+  DCL_RMS_GATE_TITLE,
+  DCL_RMS_PREVIEW_PROJECT_ID,
+  DCL_RMS_PREVIEW_PROJECT_KEY,
+} from "@/scripts/dcl-revenue-management.data";
+
+const PREVIEW_BANNER_OBJECT_PATH = "projects/project_10/dcl-hero-waves.svg";
 
 function hasDclHeaderShape(
   project: unknown,
@@ -30,6 +38,20 @@ function DclRevenueManagementRouteContent() {
     null,
   );
   const [hasError, setHasError] = useState(false);
+
+  const withPreviewBanner = useCallback(
+    (projectData: DclRevenueManagementProjectDocument): DclRevenueManagementProjectDocument => ({
+      ...projectData,
+      projectHeader: {
+        ...projectData.projectHeader,
+        banner: {
+          ...projectData.projectHeader.banner,
+          objectPath: PREVIEW_BANNER_OBJECT_PATH,
+        },
+      },
+    }),
+    [],
+  );
 
   const contentReadyRef = useRef<{
     promise: Promise<void>;
@@ -57,31 +79,26 @@ function DclRevenueManagementRouteContent() {
     const ready = contentReadyRef.current!;
 
     const unsubscribe = subscribeDclRevenueManagementProject(
+      DCL_RMS_PREVIEW_PROJECT_KEY,
       (projectFromDb) => {
         if (hasDclHeaderShape(projectFromDb)) {
-          setProject(projectFromDb);
+          setProject(withPreviewBanner(projectFromDb));
+          setHasError(false);
         } else {
-          console.warn(
-            "[dcl-revenue-management] Firestore doc shape mismatch; using local fallback data.",
-          );
-          setProject(dclRevenueManagementDataProject);
+          console.warn("[dcl-revenue-management] Firestore doc shape mismatch.");
+          setHasError(true);
         }
-        setHasError(false);
         ready.resolve();
       },
       (error) => {
-        console.warn(
-          "[dcl-revenue-management] Firestore realtime read failed; using local fallback data.",
-          error,
-        );
-        setProject(dclRevenueManagementDataProject);
-        setHasError(false);
+        console.warn("[dcl-revenue-management] Firestore realtime read failed.", error);
+        setHasError(true);
         ready.resolve();
       },
     );
 
     return unsubscribe;
-  }, []);
+  }, [withPreviewBanner]);
 
   const handleProjectHeaderReady = useCallback(() => {
     headerReadyRef.current.markReady();
@@ -126,6 +143,9 @@ function DclRevenueManagementRouteContent() {
           <DclRevenueManagementPage
             project={project}
             onProjectHeaderReady={handleProjectHeaderReady}
+            showPreviewAccessCard
+            accessProjectId={DCL_RMS_FULL_PROJECT_ID}
+            accessProjectKey={DCL_RMS_FULL_PROJECT_KEY}
           />
         ) : null}
       </div>
@@ -144,9 +164,9 @@ function DclRevenueManagementRouteContent() {
 export default function DclRevenueManagementRoute() {
   return (
     <ProjectAccessGate
-      projectId={dclRevenueManagementDataProject.project.projectId}
-      projectKey={dclRevenueManagementDataProject.project.projectKey}
-      title={dclRevenueManagementDataProject.gateTitle}
+      projectId={DCL_RMS_PREVIEW_PROJECT_ID}
+      projectKey={DCL_RMS_PREVIEW_PROJECT_KEY}
+      title={DCL_RMS_GATE_TITLE}
     >
       <DclRevenueManagementRouteContent />
     </ProjectAccessGate>
