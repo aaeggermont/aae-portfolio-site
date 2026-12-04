@@ -15,6 +15,7 @@ import PdfModal from "@/lib/pdf/PdfModal";
 import Typewriter from "typewriter-effect";
 import AOS from "aos";
 import { MyWorkPageData } from "./data/mywork-data";
+import ContactMe from "@/app/home/contact-me";
 
 const FLOAT_COUNT = 14;
 
@@ -160,6 +161,9 @@ export default function MyWorkPageView() {
 
         <div className={styles.content}>
           
+          <p className={styles.eyebrow} data-aos="fade-up" data-aos-duration="1000">
+            Portfolio
+          </p>
           <h2
             className={styles.heading}
             data-aos="fade-up"
@@ -233,6 +237,7 @@ export default function MyWorkPageView() {
           />
         </div>
       </div>
+      <ContactMe />
     </section>
   );
 }
