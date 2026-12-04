@@ -30,11 +30,17 @@ import {
 type DclRevenueManagementPageProps = {
   project: DclRevenueManagementProjectDocument;
   onProjectHeaderReady?: () => void;
+  showPreviewAccessCard?: boolean;
+  accessProjectId?: number;
+  accessProjectKey?: string;
 };
 
 export function DclRevenueManagementPage({
   project,
   onProjectHeaderReady,
+  showPreviewAccessCard = true,
+  accessProjectId,
+  accessProjectKey,
 }: DclRevenueManagementPageProps) {
   const { isDesktopOrLaptop, isTablet, isMobile } = useResponsive();
   const setLayoutState = useSetAtom(layoutState);
@@ -76,10 +82,12 @@ export function DclRevenueManagementPage({
             <DesignChallengeSection data={project.challengeSection} />
             <ProjectHighlightsSection data={project.projectHighlightsSection} />
             <SectionDelimiter data={project.sectionDelimiter} />
-            <PreviewAccessCard
-              projectId={project.project.projectId}
-              projectKey={project.project.projectKey}
-            />
+            {showPreviewAccessCard ? (
+              <PreviewAccessCard
+                projectId={accessProjectId ?? project.project.projectId}
+                projectKey={accessProjectKey ?? project.project.projectKey}
+              />
+            ) : null}
           </Stack>
         </FullBleedBand>
       </div>
