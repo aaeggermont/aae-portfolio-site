@@ -70,7 +70,7 @@ export const dclType = {
     },
   ),
   heroTitle: createTypeSx(
-    { mobile: 36, tablet: 48, desktop: 56 },
+    { mobile: 32, tablet: 40, desktop: 44 },
     {
       fontFamily: DCL_DISPLAY_FONT,
       fontWeight: 700,
@@ -80,7 +80,7 @@ export const dclType = {
     },
   ),
   heroSubtitle: createTypeSx(
-    { mobile: 24, tablet: 28, desktop: 32 },
+    { mobile: 18, tablet: 20, desktop: 22 },
     {
       fontFamily: DCL_DISPLAY_FONT,
       fontWeight: 400,
