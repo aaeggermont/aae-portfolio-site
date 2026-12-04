@@ -2,12 +2,14 @@ import { db } from "@/firebase";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 
 import {
+  DCL_RMS_PREVIEW_PROJECT_KEY,
   dclRevenueManagementDataProject,
   type DclRevenueManagementDataProjectDocument,
 } from "@/scripts/dcl-revenue-management.data";
 
 const COLLECTION = "projects_content";
-const PROJECT_KEY = dclRevenueManagementDataProject.project.projectKey;
+const DEFAULT_PROJECT_KEY =
+  dclRevenueManagementDataProject.project.projectKey ?? DCL_RMS_PREVIEW_PROJECT_KEY;
 const NESTED_ARRAY_WRAPPER_KEY = "__firestoreNestedArray";
 
 export type DclRevenueManagementProjectDocument =
@@ -36,42 +38,45 @@ function decodeFirestoreNestedArrays(value: unknown): unknown {
   return value;
 }
 
-export async function fetchDclRevenueManagementProject(): Promise<DclRevenueManagementDataProjectDocument> {
-  const docRef = doc(db, COLLECTION, PROJECT_KEY);
+export async function fetchDclRevenueManagementProject(
+  projectKey = DEFAULT_PROJECT_KEY,
+): Promise<DclRevenueManagementDataProjectDocument> {
+  const docRef = doc(db, COLLECTION, projectKey);
   const snap = await getDoc(docRef);
 
   if (!snap.exists()) {
-    throw new Error(`Missing Firestore document: ${COLLECTION}/${PROJECT_KEY}`);
+    throw new Error(`Missing Firestore document: ${COLLECTION}/${projectKey}`);
   }
 
   const payload = snap.data() as { content?: unknown };
   const content = payload?.content;
 
   if (!content) {
-    throw new Error(`Missing 'content' field in ${COLLECTION}/${PROJECT_KEY}`);
+    throw new Error(`Missing 'content' field in ${COLLECTION}/${projectKey}`);
   }
 
   return decodeFirestoreNestedArrays(content) as DclRevenueManagementDataProjectDocument;
 }
 
 export function subscribeDclRevenueManagementProject(
+  projectKey: string,
   onData: (project: DclRevenueManagementDataProjectDocument) => void,
   onError?: (error: Error) => void,
 ) {
-  const docRef = doc(db, COLLECTION, PROJECT_KEY);
+  const docRef = doc(db, COLLECTION, projectKey);
 
   return onSnapshot(
     docRef,
     (snap) => {
       try {
         if (!snap.exists()) {
-          throw new Error(`Missing Firestore document: ${COLLECTION}/${PROJECT_KEY}`);
+          throw new Error(`Missing Firestore document: ${COLLECTION}/${projectKey}`);
         }
 
         const payload = snap.data() as { content?: unknown };
         const content = payload?.content;
         if (!content) {
-          throw new Error(`Missing 'content' field in ${COLLECTION}/${PROJECT_KEY}`);
+          throw new Error(`Missing 'content' field in ${COLLECTION}/${projectKey}`);
         }
 
         onData(
