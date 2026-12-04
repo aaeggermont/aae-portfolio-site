@@ -5,13 +5,13 @@ import { Box, Stack, Typography } from "@mui/material";
 
 import {
   LAYOUT_DIMENSIONS,
+  layoutContentContainerSx,
 } from "@/app/projects/dcl-revenue-management/layoutConfig";
 import { DCL_COLORS, dclType } from "@/app/projects/dcl-revenue-management/typography";
 import {
   dclRevenueManagementDataProject,
   type DclRevenueManagementDataProjectDocument,
 } from "@/scripts/dcl-revenue-management.data";
-import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 import ProjectImage from "@/lib/media/ProjectImage";
 
 type ProjectHeaderProps = {
@@ -127,60 +127,55 @@ export default function ProjectHeader({ data, onReady }: ProjectHeaderProps) {
             }}
           />
 
-          <Stack
-            component="header"
-            spacing={0}
-            alignItems={{ xs: "center", md: "flex-start" }}
+          <Box
             sx={{
               position: "absolute",
+              inset: 0,
               zIndex: 1,
-              // Vertically center the hero copy block in the wave section.
-              top: "50%",
-              transform: "translateY(-50%)",
-              left: {
-                xs: LAYOUT_DIMENSIONS.mobile.margin,
-                md: "clamp(120px, 16vw, 170px)",
-                lg: "clamp(130px, 16vw, 190px)",
-              },
-              right: {
-                xs: LAYOUT_DIMENSIONS.mobile.margin,
-                md: "auto",
-              },
-              maxWidth: { xs: "100%", md: 620, lg: 700 },
-              textAlign: { xs: "center", md: "left" },
+              display: "flex",
+              alignItems: "center",
               pointerEvents: "none",
-              [breakpointMediaQuery.desktopUp]: {
-                left: LAYOUT_DIMENSIONS.desktop.margin,
-              },
             }}
           >
-            <Typography
-              component="p"
-              sx={{
-                ...dclType.heroEyebrow,
-                mb: { xs: 1, md: 1.5 },
-              }}
-            >
-              {kicker}
-            </Typography>
-            <Typography
-              component="h1"
-              sx={{
-                ...dclType.heroTitle,
-                mb: { xs: 1, md: 1.5 },
-              }}
-            >
-              {title}
-            </Typography>
-            <Typography
-              component="p"
-              sx={{
-                ...dclType.heroSubtitle,
-              }}
-            >
-              {subtitle}
-            </Typography>
-          </Stack>
+            <Box sx={layoutContentContainerSx}>
+              <Stack
+                component="header"
+                spacing={0}
+                alignItems={{ xs: "center", md: "flex-start" }}
+                sx={{
+                  maxWidth: { xs: "100%", md: 620, lg: 700 },
+                  textAlign: { xs: "center", md: "left" },
+                }}
+              >
+                <Typography
+                  component="p"
+                  sx={{
+                    ...dclType.heroEyebrow,
+                    mb: { xs: 1, md: 1.5 },
+                  }}
+                >
+                  {kicker}
+                </Typography>
+                <Typography
+                  component="h1"
+                  sx={{
+                    ...dclType.heroTitle,
+                    mb: { xs: 1, md: 1.5 },
+                  }}
+                >
+                  {title}
+                </Typography>
+                <Typography
+                  component="p"
+                  sx={{
+                    ...dclType.heroSubtitle,
+                  }}
+                >
+                  {subtitle}
+                </Typography>
+              </Stack>
+            </Box>
+          </Box>
         </Box>
 
         <Box sx={{ py: { xs: 3, md: 4 }, backgroundColor: "#FFFFFF" }}>
