@@ -45,13 +45,14 @@ export default function ProjectImage({
   fill = false,
 }: ProjectImageProps) {
   const { projectKey, visibility } = useProjectAccess();
-  console.log("Project Access Context:", { projectKey, visibility });
 
   if (!objectPath) {
     return null;
   }
 
   const normalizedPath = stripLeadingSlash(objectPath);
+  const mediaProjectKey =
+    normalizedPath.match(/^projects\/([^/]+)\//)?.[1] ?? projectKey;
 
   /* `borderRadius` is a convenience default; spread `style` after so caller-supplied
      `style.borderRadius` always wins. */
@@ -79,7 +80,7 @@ export default function ProjectImage({
 
   return (
     <GatedImage
-      projectKey={projectKey}
+      projectKey={mediaProjectKey}
       objectPath={normalizedPath}
       alt={alt}
       width={width}
