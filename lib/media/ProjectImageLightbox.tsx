@@ -1,8 +1,10 @@
 "use client";
 
-import { Box, CircularProgress, Typography } from "@mui/material";
+import OpenInFullRoundedIcon from "@mui/icons-material/OpenInFullRounded";
+import { Box, CircularProgress, IconButton, Typography } from "@mui/material";
 import { SlideshowLightbox } from "lightbox.js-react";
-import type { CSSProperties, ReactNode } from "react";
+import type { CSSProperties, MutableRefObject, ReactNode } from "react";
+import { useEffect, useRef } from "react";
 
 import { useProjectAccess } from "@/lib/access/ProjectAccessContext";
 import {
@@ -33,6 +35,12 @@ export type ProjectImageLightboxProps = {
   lightboxSidebarPlacement?: "left" | "right";
   /** Sidebar column width (hidden below the tablet breakpoint). */
   lightboxSidebarWidthPx?: number;
+  /** Renders a top-right expand control that opens the same lightbox. */
+  showExpandButton?: boolean;
+  /** Accessible label for the optional expand control. */
+  expandButtonAriaLabel?: string;
+  /** Optional external trigger hook; assign and call to open lightbox from custom UI. */
+  openFromRef?: MutableRefObject<(() => void) | null>;
 };
 
 /**
@@ -51,7 +59,23 @@ export default function ProjectImageLightbox({
   lightboxSidebar,
   lightboxSidebarPlacement = "right",
   lightboxSidebarWidthPx = 360,
+  showExpandButton = false,
+  expandButtonAriaLabel = "Open image in lightbox",
+  openFromRef,
 }: ProjectImageLightboxProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const openLightbox = () => {
+    imgRef.current?.click();
+  };
+
+  useEffect(() => {
+    if (!openFromRef) return;
+    openFromRef.current = openLightbox;
+    return () => {
+      openFromRef.current = null;
+    };
+  }, [openFromRef]);
+
   const { projectKey, visibility } = useProjectAccess();
   const normalizedPath = stripLeadingSlash(objectPath);
   const isPublic = visibility === "public";
@@ -127,22 +151,52 @@ export default function ProjectImageLightbox({
       modalClose="clickOutside"
       rightSidebarComponent={sidebar}
     >
-      <img
-        src={url}
-        alt={alt}
-        data-lightboxjs={lightboxId}
-        width={width}
-        height={height}
-        className={className}
-        style={{
-          display: "block",
-          width: style?.width ?? "100%",
-          height: style?.height ?? "auto",
-          maxWidth: style?.maxWidth,
-          cursor: "zoom-in",
-          ...style,
-        }}
-      />
+      <Box sx={{ position: "relative", width: "100%" }}>
+        <img
+          ref={imgRef}
+          src={url}
+          alt={alt}
+          data-lightboxjs={lightboxId}
+          width={width}
+          height={height}
+          className={className}
+          style={{
+            display: "block",
+            width: style?.width ?? "100%",
+            height: style?.height ?? "auto",
+            maxWidth: style?.maxWidth,
+            cursor: "zoom-in",
+            ...style,
+          }}
+        />
+        {showExpandButton ? (
+          <IconButton
+            aria-label={expandButtonAriaLabel}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              openLightbox();
+            }}
+            sx={{
+              position: "absolute",
+              top: 8,
+              right: 8,
+              width: 34,
+              height: 34,
+              borderRadius: "8px",
+              backgroundColor: "rgba(255,255,255,0.92)",
+              color: "#0B6E9F",
+              border: "1px solid rgba(11, 110, 159, 0.3)",
+              boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
+              "&:hover": {
+                backgroundColor: "rgba(255,255,255,1)",
+              },
+            }}
+          >
+            <OpenInFullRoundedIcon sx={{ fontSize: 18 }} />
+          </IconButton>
+        ) : null}
+      </Box>
     </SlideshowLightbox>
   );
 }

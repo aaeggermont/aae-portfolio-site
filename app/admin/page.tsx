@@ -82,8 +82,8 @@ type AccessCodeRow = {
 /** Known protected portfolio projects (shown as multi-select for access codes). */
 const PROTECTED_PROJECT_OPTIONS = [
   { key: "project_1", label: "AR Story Teller" },
-  { key: "project_2", label: "Finding Nemo" },
-  { key: "project_3", label: "DCL Revenue Management" },
+  { key: "project_5", label: "Finding Nemo" },
+  { key: "project_10", label: "DCL Revenue Management (Full Case Study)" },
   { key: "project_4", label: "Automatic Seating Assignments" },
 ] as const;
 

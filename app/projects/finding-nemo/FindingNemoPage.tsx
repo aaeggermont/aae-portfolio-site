@@ -125,7 +125,10 @@ export function FindingNemoPage({
 
   const recognitionDialogTitle = useMemo(() => {
     if (!project?.projectHeader) return "";
-    const headline = project.projectHeader.awardLines.filter(
+    const awardLines = Array.isArray(project.projectHeader.awardLines)
+      ? project.projectHeader.awardLines
+      : [];
+    const headline = awardLines.filter(
       (line) => !/view recognition/i.test(line),
     );
     return `🏆 ${headline.join(" ")}`;

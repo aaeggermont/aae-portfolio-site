@@ -3,7 +3,7 @@ import { doc, getDoc, onSnapshot } from "firebase/firestore";
 
 import type { FindingNemoDataProjectDocument } from "@/scripts/project-2.data";
 
-export const FINDING_NEMO_PROJECT_KEY = "project_2";
+export const FINDING_NEMO_PROJECT_KEY = "project_5";
 export const FINDING_NEMO_COLLECTION = "projects_content";
 
 const NESTED_ARRAY_WRAPPER_KEY = "__firestoreNestedArray";

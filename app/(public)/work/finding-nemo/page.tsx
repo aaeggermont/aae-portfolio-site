@@ -14,8 +14,8 @@ import { LandingSplash } from "@/components/LandingSplash/LandingSplash";
 import ProjectAccessGate from "@/lib/access/ProjectAccessGate";
 import { useLoadingSplash } from "@/lib/loadingSplash/useLoadingSplash";
 
-const PROJECT_ID = 2;
-const PROJECT_KEY = "project_2";
+const PROJECT_ID = 5;
+const PROJECT_KEY = "project_5";
 const GATE_TITLE = "Finding Nemo: Shark Scenes";
 
 function FindingNemoRouteContent() {
