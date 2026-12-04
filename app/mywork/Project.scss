@@ -11,6 +11,12 @@
   perspective: 1000px;
   cursor: pointer;
 
+  // Desktop rows are 3 equal columns that fill the 1100px paragraph width.
+  @media screen and (min-width: $desktop-min) {
+    display: block;
+    width: 100%;
+  }
+
   // optional: smooth UX
   -webkit-tap-highlight-color: transparent;
   user-select: none;
