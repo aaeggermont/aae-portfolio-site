@@ -6,6 +6,7 @@ import CardMedia from "@mui/material/CardMedia";
 import Box from "@mui/material/Box";
 import { CardActionArea } from "@mui/material";
 import { useRouter } from "next/navigation";
+import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 import "./Project.scss";
 
 export type ProjectProps = {
@@ -34,17 +35,44 @@ type Props = {
 };
 
 const cardSize = {
-  width: { xs: 320, sm: 320, md: 276, lg: 276, xl: 276 },
-  height: { xs: 226, sm: 226, md: 195, lg: 195, xl: 195 },
+  width: { xs: 320, sm: 320, md: 276 },
+  height: { xs: 226, sm: 226, md: 195 },
+  // Same proportions as the 276×195 card, stretched to the desktop column.
+  [breakpointMediaQuery.desktopUp]: {
+    width: "100%",
+    height: "auto",
+    aspectRatio: "276 / 195",
+  },
 } as const;
 
+/** Desktop flip is CSS :hover. Click-to-toggle is only for touch, where hover never fires. */
+const HOVER_FLIP_QUERY = "(hover: hover) and (pointer: fine)";
+
+function canHoverFlip() {
+  return window.matchMedia(HOVER_FLIP_QUERY).matches;
+}
+
+/** Absolute PDF URL, or null when the stored link is a page path rather than a file. */
+function resolvePdfUrl(link: string) {
+  try {
+    const url = new URL(link, window.location.origin);
+    if (!url.pathname.toLowerCase().endsWith(".pdf")) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
 export default function Project({ data, onOpenPdf }: Props) {
-  const { title, thumbnailImg, description, skills, projectType, projectLink } = data;
+  const { title, thumbnailImg, description, skills, projectType } = data;
 
   const router = useRouter();
   const [isFlipped, setIsFlipped] = React.useState(false);
 
-  const handleToggleFlip = () => setIsFlipped((v) => !v);
+  const handleToggleFlip = () => {
+    if (canHoverFlip()) return;
+    setIsFlipped((v) => !v);
+  };
   const handleUnflip = () => setIsFlipped(false);
 
   const isExternal = (href: string) => /^https?:\/\//i.test(href);
@@ -58,9 +86,11 @@ export default function Project({ data, onOpenPdf }: Props) {
 
     if (!link) return;
 
-    // ✅ PDF opens modal
+    // ✅ PDF opens modal. Ignore legacy paths like "mywork/projects/project-7",
+    // which are not files and make the viewer request a 404.
     if (type === "pdf") {
-      onOpenPdf?.(link, title);
+      const pdfUrl = resolvePdfUrl(link);
+      if (pdfUrl) onOpenPdf?.(pdfUrl, title);
       return;
     }
 
@@ -79,6 +109,9 @@ export default function Project({ data, onOpenPdf }: Props) {
     <div
       className={`flip-card-container ${isFlipped ? "isFlipped" : ""}`}
       onClick={handleToggleFlip}
+      onMouseLeave={() => {
+        if (canHoverFlip()) handleUnflip();
+      }}
       role="button"
       tabIndex={0}
       aria-pressed={isFlipped}

@@ -7,7 +7,6 @@ import Stack from "@mui/material/Stack";
 import styles from "./dcl-revenue-management.module.scss";
 import FullBleedBand from "./components/FullBleedBand";
 import OverviewSection from "./components/OverviewSection";
-import PreviewNotice from "./components/PreviewNotice";
 import ProjectHeader from "./components/ProjectHeader";
 import SectionDelimiter from "./components/SectionDelimiter";
 import type { DclRevenueManagementProjectDocument } from "./lib/dcl-revenue-management.firestore";
@@ -65,10 +64,9 @@ export function DclRevenueManagementPage({
         <FullBleedBand backgroundColor={INTRO_SECTIONS_BACKGROUND}>
           <Stack alignItems="center" sx={{ ...sectionRowGapSx, width: "100%" }}>
             <OverviewSection data={project.challengeSection} />
-            <OverviewSection data={project.previewProjectSnapshot} />
-            <OverviewSection data={project.aboutTheSystem} />
+            <OverviewSection data={project.projectOverviewSection} />
+            <OverviewSection data={project.aboutRevenueManagementSection} />
             <SectionDelimiter data={project.sectionDelimiter} />
-            <PreviewNotice data={project.previewNotice} />
           </Stack>
         </FullBleedBand>
       </div>

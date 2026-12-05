@@ -7,6 +7,7 @@ import { useAtomValue } from 'jotai';
 import { useResponsive } from '@/lib/responsive/ResponsiveQueryProvider';
 import { HeaderLogo } from '@/components/Header/HeaderLogo';
 import { isHomeNavActive, type HomeNavKey } from '@/lib/home/homeAnchors';
+import { RESUME_PDF_HREF } from '@/components/Header/navConfig';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { clsx } from 'clsx';
@@ -20,7 +21,8 @@ import styles from './footer.module.scss';
 type FooterMenuLink = {
   path: string;
   name: string;
-  navKey: HomeNavKey;
+  navKey?: HomeNavKey;
+  download?: boolean;
 };
 
 export function Footer() {
@@ -52,18 +54,29 @@ export function Footer() {
         { path: '/', name: 'Home', navKey: 'home' },
         { path: '/aboutme', name: 'About Me', navKey: 'about' },
         { path: '/mywork', name: 'My Work', navKey: 'work' },
-        { path: '/contact', name: 'Contact', navKey: 'contact' },
+        { path: RESUME_PDF_HREF, name: 'Resume', download: true },
     ];
 
     const MenuLinks = menuLinks.map((link, index) =>
         <span key={`menu-link-${index}`}>
-            <Link
-                className={isHomeNavActive(pathname, '', link.navKey)
-                    ? styles['active_link']
-                    : ''}
-                href={link.path}>
-                { link.name }
-            </Link>
+            {link.download ? (
+                <a
+                    href={link.path}
+                    download="AAEResume"
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    {link.name}
+                </a>
+            ) : (
+                <Link
+                    className={link.navKey && isHomeNavActive(pathname, '', link.navKey)
+                        ? styles['active_link']
+                        : ''}
+                    href={link.path}>
+                    {link.name}
+                </Link>
+            )}
         </span>
     );
 
@@ -78,8 +91,8 @@ export function Footer() {
         <div className={styles.logo_stack}>
           <Link href="/" className={styles.footer_logo_link}>
             <HeaderLogo
-              width="140"
-              height="37"
+              width={80}
+              height={37}
               primaryColor={logoPrimaryColor}
               accentColor={resolvedLogoAccent}
             />
