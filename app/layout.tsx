@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { AppProviders } from "./providers";
 import "../styles/globals.scss";
 import { PAGE_CANVAS } from "@/lib/theme/pageCanvas";
-import { IBM_Plex_Sans, Inter, Maven_Pro, Poppins, Montserrat, Figtree, Sora } from "next/font/google";
 import localFont from "next/font/local";
 import Header from '@/components/Header';
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
@@ -13,57 +12,86 @@ import { Aos } from '@/aos';
 
 
 // Primary UI font
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const poppins = localFont({
+  src: [
+    { path: "./fonts/Poppins-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Poppins-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Poppins-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-poppins",
   display: "swap",
 });
 
 // Headings / Hero sections
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const montserrat = localFont({
+  src: [
+    { path: "./fonts/Montserrat-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Montserrat-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Montserrat-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Montserrat-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Montserrat-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-montserrat",
   display: "swap",
 });
 
 /* IBM Plex Sans — Finding Nemo case study titles & subtitles. */
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const ibmPlexSans = localFont({
+  src: [
+    { path: "./fonts/IbmPlexSans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/IbmPlexSans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/IbmPlexSans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/IbmPlexSans-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
 /* Inter — Automatic Seater operational persona cards; Spotify Music Groups Session body. */
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: [
+    { path: "./fonts/Inter-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Inter-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Inter-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Inter-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-inter",
   display: "swap",
 });
 
 /* Sora — Spotify Music Groups Session headings. */
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const sora = localFont({
+  src: [
+    { path: "./fonts/Sora-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Sora-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Sora-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Sora-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-sora",
   display: "swap",
 });
 
 /* Maven Pro — DCL Revenue Management project header. */
-const mavenPro = Maven_Pro({
-  subsets: ["latin"],
-  weight: ["600", "800"],
+const mavenPro = localFont({
+  src: [
+    { path: "./fonts/MavenPro-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/MavenPro-800.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-maven-pro",
   display: "swap",
 });
 
 // Body text / fine UI / microcopy
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const figtree = localFont({
+  src: [
+    { path: "./fonts/Figtree-300.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Figtree-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Figtree-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Figtree-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Figtree-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-figtree",
   display: "swap",
 });
