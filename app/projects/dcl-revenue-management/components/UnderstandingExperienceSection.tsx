@@ -3,15 +3,18 @@
 import OpenInFullRoundedIcon from "@mui/icons-material/OpenInFullRounded";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
-import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { layoutContentContainerSx } from "@/app/projects/dcl-revenue-management/layoutConfig";
 import ProjectImage from "@/lib/media/ProjectImage";
 import ProjectImageLightbox from "@/lib/media/ProjectImageLightbox";
-import type { DclRevenueManagementDataProjectDocument } from "@/scripts/dcl-revenue-management.data";
+import type { DclRevenueManagementDataProjectDocument } from "@/app/projects/dcl-revenue-management/types/dclRevenueManagementContent";
+import NoteInsightNotebookDialog from "./NoteInsightNotebookDialog";
+import type { NoteInsightFinding } from "./NoteInsightPages";
+import PortholeFrame from "./PortholeFrame";
+import ResearchFindingNoteCard from "./ResearchFindingNoteCard";
 
 type UnderstandingExperienceSectionData =
   DclRevenueManagementDataProjectDocument["caseStudySections"]["understandingExperience"];
@@ -20,8 +23,202 @@ type Props = {
   data: UnderstandingExperienceSectionData;
 };
 
+const subsectionStackSx = { mt: { xs: 4.5, md: "64px", lg: "76px" }, maxWidth: 980 };
+
+type ArtifactFigureProps = {
+  image: { objectPath: string; alt: string; width: number; height: number };
+  annotation: { title: string; description: string };
+  lightboxId: string;
+  expandLabel: string;
+};
+
+function ArtifactFigure({ image, annotation, lightboxId, expandLabel }: ArtifactFigureProps) {
+  const openLightboxRef = useRef<(() => void) | null>(null);
+
+  return (
+    <Box
+      sx={{
+        mt: { xs: 3.5, md: "50px", lg: "60px" },
+        width: "100%",
+        borderRadius: "12px",
+        overflow: "hidden",
+        border: "1px solid #E3EEF4",
+        backgroundColor: "#FFFFFF",
+        lineHeight: 0,
+      }}
+    >
+      <ProjectImageLightbox
+        objectPath={image.objectPath}
+        alt={image.alt}
+        lightboxId={lightboxId}
+        width={image.width}
+        height={image.height}
+        openFromRef={openLightboxRef}
+        style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+      />
+      <Box
+        sx={{
+          px: { xs: 1.25, md: 1.75 },
+          py: { xs: 1.25, md: 1.5 },
+          borderTop: "1px solid #E3EEF4",
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          gap: 1.5,
+          flexDirection: { xs: "column", sm: "row" },
+          lineHeight: "normal",
+        }}
+      >
+        <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.25, minWidth: 0 }}>
+          <Box
+            sx={{
+              width: "2px",
+              height: { xs: "48px", md: "54px" },
+              borderRadius: "99px",
+              backgroundColor: "#ED9500",
+              flexShrink: 0,
+              mt: 0.25,
+            }}
+          />
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              component="h4"
+              sx={{
+                fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
+                fontSize: { xs: "0.9375rem", md: "1rem" },
+                lineHeight: 1.4,
+                letterSpacing: "-0.01em",
+                fontWeight: 500,
+                color: "#104362",
+                mb: 0.5,
+              }}
+            >
+              {annotation.title}
+            </Typography>
+            <Typography
+              component="p"
+              sx={{
+                fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
+                color: "#405468",
+                fontSize: { xs: "0.9375rem", md: "1rem" },
+                lineHeight: 1.5,
+                m: 0,
+              }}
+            >
+              {annotation.description}
+            </Typography>
+          </Box>
+        </Box>
+        <IconButton
+          aria-label={expandLabel}
+          onClick={() => openLightboxRef.current?.()}
+          sx={{
+            width: 30,
+            height: 30,
+            borderRadius: "8px",
+            alignSelf: { xs: "flex-end", sm: "flex-start" },
+            flexShrink: 0,
+            color: "#0B6E9F",
+            border: "1px solid rgba(11, 110, 159, 0.24)",
+            backgroundColor: "rgba(255,255,255,0.96)",
+            "&:hover": { backgroundColor: "#FFFFFF" },
+          }}
+        >
+          <OpenInFullRoundedIcon sx={{ fontSize: 16 }} />
+        </IconButton>
+      </Box>
+    </Box>
+  );
+}
+
+type SubsectionIntroProps = {
+  eyebrow: string;
+  index: string;
+  title: string;
+  paragraphs: string[];
+};
+
+function SubsectionIntro({ eyebrow, index, title, paragraphs }: SubsectionIntroProps) {
+  return (
+    <>
+      <Typography
+        component="p"
+        sx={{
+          fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
+          fontSize: "0.75rem",
+          fontWeight: 600,
+          textTransform: "uppercase",
+          letterSpacing: "0.24em",
+          lineHeight: "1rem",
+          color: "#2D617C",
+        }}
+      >
+        {eyebrow}
+      </Typography>
+
+      <Box
+        sx={{
+          mt: { xs: 1.25, md: 1.5 },
+          display: "flex",
+          alignItems: "baseline",
+          gap: 1.25,
+          flexWrap: "wrap",
+        }}
+      >
+        <Typography
+          component="p"
+          sx={{
+            fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
+            fontSize: "0.875rem",
+            fontWeight: 700,
+            letterSpacing: "0.1em",
+            lineHeight: "1.25rem",
+            color: "#F59E0B",
+          }}
+        >
+          {index}
+        </Typography>
+        <Typography
+          component="h3"
+          sx={{
+            fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
+            fontSize: { xs: "1.125rem", md: "1.25rem" },
+            fontWeight: 600,
+            letterSpacing: "-0.015em",
+            lineHeight: { xs: "1.625rem", md: "1.875rem" },
+            color: "#083D5E",
+          }}
+        >
+          {title}
+        </Typography>
+      </Box>
+
+      {paragraphs.map((paragraph) => (
+        <Typography
+          key={paragraph}
+          component="p"
+          sx={{
+            mt: { xs: 2, md: 2.5 },
+            fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
+            fontSize: "1.125rem",
+            fontWeight: 400,
+            letterSpacing: 0,
+            lineHeight: 1.625,
+            color: "#405468",
+          }}
+        >
+          {paragraph}
+        </Typography>
+      ))}
+    </>
+  );
+}
+
 export default function UnderstandingExperienceSection({ data }: Props) {
-  const openArtifactLightboxRef = useRef<(() => void) | null>(null);
+  const [openFinding, setOpenFinding] = useState<NoteInsightFinding | null>(null);
+  const [isNoteOpen, setIsNoteOpen] = useState(false);
+  const findings = data.methodology.findingsSubsection;
+  const experienceMap = data.methodology.experienceMapSubsection;
 
   return (
     <Box component="section" sx={{ width: "100%", py: { xs: 4, md: 6 }, backgroundColor: "#fff" }}>
@@ -347,210 +544,49 @@ export default function UnderstandingExperienceSection({ data }: Props) {
                 {data.methodology.artifactSubsection.description}
               </Typography>
 
-              <Box
-                sx={{
-                  mt: { xs: 3.5, md: "50px", lg: "60px" },
-                  width: "100%",
-                  borderRadius: "12px",
-                  overflow: "hidden",
-                  border: "1px solid #E3EEF4",
-                  backgroundColor: "#FFFFFF",
-                  lineHeight: 0,
-                }}
-              >
-                <ProjectImageLightbox
-                  objectPath={data.methodology.artifactSubsection.image.objectPath}
-                  alt={data.methodology.artifactSubsection.image.alt}
-                  lightboxId="dcl-rms-affinity-thematic-analysis-artifact"
-                  width={data.methodology.artifactSubsection.image.width}
-                  height={data.methodology.artifactSubsection.image.height}
-                  openFromRef={openArtifactLightboxRef}
-                  style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
-                />
-                <Box
-                  sx={{
-                    px: { xs: 1.25, md: 1.75 },
-                    py: { xs: 1.25, md: 1.5 },
-                    borderTop: "1px solid #E3EEF4",
-                    display: "flex",
-                    alignItems: "flex-start",
-                    justifyContent: "space-between",
-                    gap: 1.5,
-                    flexDirection: { xs: "column", sm: "row" },
-                    lineHeight: "normal",
-                  }}
-                >
-                  <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.25, minWidth: 0 }}>
-                    <Box
-                      sx={{
-                        width: "2px",
-                        height: { xs: "48px", md: "54px" },
-                        borderRadius: "99px",
-                        backgroundColor: "#ED9500",
-                        flexShrink: 0,
-                        mt: 0.25,
-                      }}
-                    />
-                    <Box sx={{ minWidth: 0 }}>
-                      <Typography
-                        component="h4"
-                        sx={{
-                          fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
-                          fontSize: { xs: "0.9375rem", md: "1rem" },
-                          lineHeight: 1.4,
-                          letterSpacing: "-0.01em",
-                          fontWeight: 500,
-                          color: "#104362",
-                          mb: 0.5,
-                        }}
-                      >
-                        {data.methodology.artifactSubsection.annotation.title}
-                      </Typography>
-                      <Typography
-                        component="p"
-                        sx={{
-                          fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
-                          color: "#405468",
-                          fontSize: { xs: "0.9375rem", md: "1rem" },
-                          lineHeight: 1.5,
-                          m: 0,
-                        }}
-                      >
-                        {data.methodology.artifactSubsection.annotation.description}
-                      </Typography>
-                    </Box>
-                  </Box>
-                  <IconButton
-                    aria-label="Open affinity mapping artifact image"
-                    onClick={() => openArtifactLightboxRef.current?.()}
-                    sx={{
-                      width: 30,
-                      height: 30,
-                      borderRadius: "8px",
-                      alignSelf: { xs: "flex-end", sm: "flex-start" },
-                      flexShrink: 0,
-                      color: "#0B6E9F",
-                      border: "1px solid rgba(11, 110, 159, 0.24)",
-                      backgroundColor: "rgba(255,255,255,0.96)",
-                      "&:hover": { backgroundColor: "#FFFFFF" },
-                    }}
-                  >
-                    <OpenInFullRoundedIcon sx={{ fontSize: 16 }} />
-                  </IconButton>
-                </Box>
-              </Box>
+              <ArtifactFigure
+                image={data.methodology.artifactSubsection.image}
+                annotation={data.methodology.artifactSubsection.annotation}
+                lightboxId="dcl-rms-affinity-thematic-analysis-artifact"
+                expandLabel="Open affinity mapping artifact image"
+              />
             </Stack>
           ) : null}
 
           {data.methodology.findingsSubsection.title ? (
-            <Stack spacing={0} sx={{ mt: { xs: 4.5, md: "64px", lg: "76px" }, maxWidth: 980 }}>
-              <Typography
-                component="p"
-                sx={{
-                  fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.24em",
-                  lineHeight: "1rem",
-                  color: "#2D617C",
-                }}
-              >
-                {data.methodology.findingsSubsection.eyebrow}
-              </Typography>
-
-              <Box
-                sx={{
-                  mt: { xs: 1.25, md: 1.5 },
-                  display: "flex",
-                  alignItems: "baseline",
-                  gap: 1.25,
-                  flexWrap: "wrap",
-                }}
-              >
-                <Typography
-                  component="p"
-                  sx={{
-                    fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
-                    fontSize: "0.875rem",
-                    fontWeight: 700,
-                    letterSpacing: "0.1em",
-                    lineHeight: "1.25rem",
-                    color: "#F59E0B",
-                  }}
-                >
-                  {data.methodology.findingsSubsection.index}
-                </Typography>
-                <Typography
-                  component="h3"
-                  sx={{
-                    fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
-                    fontSize: { xs: "1.125rem", md: "1.25rem" },
-                    fontWeight: 600,
-                    letterSpacing: "-0.015em",
-                    lineHeight: { xs: "1.625rem", md: "1.875rem" },
-                    color: "#083D5E",
-                  }}
-                >
-                  {data.methodology.findingsSubsection.title}
-                </Typography>
-              </Box>
-
-              {data.methodology.findingsSubsection.paragraphs.map((paragraph) => (
-                <Typography
-                  key={paragraph}
-                  component="p"
-                  sx={{
-                    mt: { xs: 2, md: 2.5 },
-                    fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
-                    fontSize: "1.125rem",
-                    fontWeight: 400,
-                    letterSpacing: 0,
-                    lineHeight: 1.625,
-                    color: "#405468",
-                  }}
-                >
-                  {paragraph}
-                </Typography>
-              ))}
-
-              <Typography
-                component="p"
-                sx={{
-                  mt: { xs: 2, md: 2.5 },
-                  fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
-                  fontSize: "1.125rem",
-                  fontWeight: 400,
-                  letterSpacing: 0,
-                  lineHeight: 1.625,
-                  color: "#405468",
-                }}
-              >
-                {data.methodology.findingsSubsection.prompt}
-              </Typography>
+            <Stack spacing={0} sx={subsectionStackSx}>
+              <SubsectionIntro
+                eyebrow={findings.eyebrow}
+                index={findings.index}
+                title={findings.title}
+                paragraphs={[...findings.paragraphs, findings.prompt]}
+              />
 
               {data.methodology.findingsSubsection.themeGroups.map((group) => (
                 <Stack key={`${group.index}-${group.title}`} spacing={0} sx={{ mt: { xs: 3.5, md: 4.5 } }}>
-                  <Box sx={{ display: "flex", alignItems: "baseline", gap: 1 }}>
-                    <Typography
-                      component="p"
-                      sx={{
-                        fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
-                        fontSize: "0.875rem",
-                        lineHeight: "1.25rem",
-                        fontWeight: 700,
-                        letterSpacing: "0.1em",
-                        color: "#F59E0B",
-                      }}
-                    >
-                      {group.index}
-                    </Typography>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                    <PortholeFrame size={36}>
+                      <Typography
+                        component="span"
+                        sx={{
+                          position: "relative",
+                          fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
+                          fontSize: "10px",
+                          lineHeight: 1,
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                          color: "#F59E0B",
+                        }}
+                      >
+                        {group.index}
+                      </Typography>
+                    </PortholeFrame>
                     <Typography
                       component="h4"
                       sx={{
                         fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
-                        fontSize: "1.25rem",
-                        lineHeight: "1.75rem",
+                        fontSize: "1rem",
+                        lineHeight: 1.5,
                         fontWeight: 600,
                         letterSpacing: "-0.01em",
                         color: "#083D5E",
@@ -562,85 +598,66 @@ export default function UnderstandingExperienceSection({ data }: Props) {
 
                   <Box
                     sx={{
-                      mt: { xs: 1.75, md: 2.25 },
+                      mt: { xs: 3.5, md: 4 },
                       display: "grid",
                       gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(3, minmax(0, 1fr))" },
-                      gap: { xs: 2, md: 2.25 },
+                      columnGap: { xs: 2, md: 2.25 },
+                      rowGap: { xs: 3.5, md: 4 },
                     }}
                   >
                     {group.cards.map((card) => (
-                      <Box
+                      <ResearchFindingNoteCard
                         key={`${group.index}-${card.title}`}
-                        sx={{
-                          borderRadius: "12px",
-                          backgroundColor: "#EAF4F9",
-                          border: "1px solid transparent",
-                          px: { xs: 2, md: 2.25 },
-                          py: { xs: 2, md: 2.25 },
-                          minHeight: 128,
-                          ...(group.cards.length === 1
-                            ? { gridColumn: { lg: "span 2" } }
-                            : {}),
-                          transition:
-                            "transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease",
-                          "&:hover": {
-                            transform: "translateY(-3px)",
-                            boxShadow: "0 10px 24px rgba(8, 61, 94, 0.14)",
-                            backgroundColor: "#F3F9FC",
-                            borderColor: "#BFD7E6",
-                          },
+                        title={card.title}
+                        description={card.description}
+                        icon={card.icon}
+                        callToAction={findings.cardCallToAction}
+                        onOpen={() => {
+                          setOpenFinding({
+                            areaIndex: group.index,
+                            areaTitle: group.title,
+                            title: card.title,
+                            description: card.description,
+                            icon: card.icon,
+                            detail: card.detail,
+                          });
+                          setIsNoteOpen(true);
                         }}
-                      >
-                        <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
-                          <Box sx={{ width: 40, height: 40, lineHeight: 0 }}>
-                            <ProjectImage
-                              objectPath={card.icon.objectPath}
-                              alt={card.icon.alt}
-                              width={card.icon.width}
-                              height={card.icon.height}
-                              sizes="40px"
-                              style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                            />
-                          </Box>
-                          <OpenInNewRoundedIcon sx={{ fontSize: 14, color: "#6F8FA3", mt: 0.25 }} />
-                        </Box>
-                        <Typography
-                          component="h5"
-                          sx={{
-                            mt: 1.25,
-                            fontFamily: 'var(--font-sora), "Sora", Helvetica, sans-serif',
-                            fontSize: "1rem",
-                            lineHeight: "1.5rem",
-                            fontWeight: 600,
-                            letterSpacing: "-0.01em",
-                            color: "#083D5E",
-                          }}
-                        >
-                          {card.title}
-                        </Typography>
-                        <Typography
-                          component="p"
-                          sx={{
-                            mt: 0.5,
-                            fontFamily: 'var(--font-inter), "Inter", Helvetica, sans-serif',
-                            fontSize: "0.875rem",
-                            fontWeight: 400,
-                            lineHeight: 1.625,
-                            letterSpacing: 0,
-                            color: "#405468",
-                          }}
-                        >
-                          {card.description}
-                        </Typography>
-                      </Box>
+                      />
                     ))}
                   </Box>
                 </Stack>
               ))}
             </Stack>
           ) : null}
+
+          {experienceMap?.title ? (
+            <Stack spacing={0} sx={subsectionStackSx}>
+              <SubsectionIntro
+                eyebrow={experienceMap.eyebrow}
+                index={experienceMap.index}
+                title={experienceMap.title}
+                paragraphs={experienceMap.paragraphs}
+              />
+              {experienceMap.image && experienceMap.annotation ? (
+                <ArtifactFigure
+                  image={experienceMap.image}
+                  annotation={experienceMap.annotation}
+                  lightboxId="dcl-rms-ui-experience-map"
+                  expandLabel="Open experience map image"
+                />
+              ) : null}
+            </Stack>
+          ) : null}
         </Stack>
       </Box>
+
+      <NoteInsightNotebookDialog
+        finding={openFinding}
+        labels={findings.noteLabels}
+        open={isNoteOpen}
+        onClose={() => setIsNoteOpen(false)}
+      />
     </Box>
   );
 }
