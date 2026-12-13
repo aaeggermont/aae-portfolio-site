@@ -3,13 +3,11 @@ import { doc, getDoc, onSnapshot } from "firebase/firestore";
 
 import {
   DCL_RMS_PREVIEW_PROJECT_KEY,
-  dclRevenueManagementDataProject,
   type DclRevenueManagementDataProjectDocument,
-} from "@/scripts/dcl-revenue-management.data";
+} from "@/app/projects/dcl-revenue-management/types/dclRevenueManagementContent";
 
 const COLLECTION = "projects_content";
-const DEFAULT_PROJECT_KEY =
-  dclRevenueManagementDataProject.project.projectKey ?? DCL_RMS_PREVIEW_PROJECT_KEY;
+const DEFAULT_PROJECT_KEY = DCL_RMS_PREVIEW_PROJECT_KEY;
 const NESTED_ARRAY_WRAPPER_KEY = "__firestoreNestedArray";
 
 export type DclRevenueManagementProjectDocument =
