@@ -3,6 +3,7 @@ firebase-debug.log
 firebase.js
 firebase.ts
 .secrets/
+lib/firebase-admin.json
 .Media_Assets/
 # dependencies
 /node_modules
