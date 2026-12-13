@@ -11,17 +11,13 @@ import {
 } from "@/app/projects/dcl-revenue-management/lib/dcl-revenue-management.firestore";
 import { createProjectHeaderReadyGate } from "@/app/projects/dcl-revenue-management/lib/projectHeaderReady";
 import { LandingSplash } from "@/components/LandingSplash/LandingSplash";
-import ProjectAccessGate from "@/lib/access/ProjectAccessGate";
+import { ProjectAccessContext } from "@/lib/access/ProjectAccessContext";
 import { useLoadingSplash } from "@/lib/loadingSplash/useLoadingSplash";
 import {
   DCL_RMS_FULL_PROJECT_ID,
   DCL_RMS_FULL_PROJECT_KEY,
-  DCL_RMS_GATE_TITLE,
-  DCL_RMS_PREVIEW_PROJECT_ID,
   DCL_RMS_PREVIEW_PROJECT_KEY,
-} from "@/scripts/dcl-revenue-management.data";
-
-const PREVIEW_BANNER_OBJECT_PATH = "projects/project_10/dcl-hero-waves.svg";
+} from "@/app/projects/dcl-revenue-management/types/dclRevenueManagementContent";
 
 function hasDclHeaderShape(
   project: unknown,
@@ -38,20 +34,6 @@ function DclRevenueManagementRouteContent() {
     null,
   );
   const [hasError, setHasError] = useState(false);
-
-  const withPreviewBanner = useCallback(
-    (projectData: DclRevenueManagementProjectDocument): DclRevenueManagementProjectDocument => ({
-      ...projectData,
-      projectHeader: {
-        ...projectData.projectHeader,
-        banner: {
-          ...projectData.projectHeader.banner,
-          objectPath: PREVIEW_BANNER_OBJECT_PATH,
-        },
-      },
-    }),
-    [],
-  );
 
   const contentReadyRef = useRef<{
     promise: Promise<void>;
@@ -82,7 +64,7 @@ function DclRevenueManagementRouteContent() {
       DCL_RMS_PREVIEW_PROJECT_KEY,
       (projectFromDb) => {
         if (hasDclHeaderShape(projectFromDb)) {
-          setProject(withPreviewBanner(projectFromDb));
+          setProject(projectFromDb);
           setHasError(false);
         } else {
           console.warn("[dcl-revenue-management] Firestore doc shape mismatch.");
@@ -98,7 +80,7 @@ function DclRevenueManagementRouteContent() {
     );
 
     return unsubscribe;
-  }, [withPreviewBanner]);
+  }, []);
 
   const handleProjectHeaderReady = useCallback(() => {
     headerReadyRef.current.markReady();
@@ -163,12 +145,13 @@ function DclRevenueManagementRouteContent() {
 
 export default function DclRevenueManagementRoute() {
   return (
-    <ProjectAccessGate
-      projectId={DCL_RMS_PREVIEW_PROJECT_ID}
-      projectKey={DCL_RMS_PREVIEW_PROJECT_KEY}
-      title={DCL_RMS_GATE_TITLE}
+    <ProjectAccessContext.Provider
+      value={{
+        projectKey: DCL_RMS_PREVIEW_PROJECT_KEY,
+        visibility: "public",
+      }}
     >
       <DclRevenueManagementRouteContent />
-    </ProjectAccessGate>
+    </ProjectAccessContext.Provider>
   );
 }
