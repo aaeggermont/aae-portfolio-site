@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 
 import { layoutContentContainerSx } from "@/app/projects/dcl-revenue-management/layoutConfig";
 import ProjectImage from "@/lib/media/ProjectImage";
-import type { DclRevenueManagementDataProjectDocument } from "@/scripts/dcl-revenue-management.data";
+import type { DclRevenueManagementDataProjectDocument } from "@/app/projects/dcl-revenue-management/types/dclRevenueManagementContent";
 import { dclType } from "../typography";
 
 type PlatformSectionData =
