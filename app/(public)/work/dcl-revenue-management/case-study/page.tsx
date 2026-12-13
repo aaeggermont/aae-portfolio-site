@@ -24,7 +24,7 @@ import {
   DCL_RMS_FULL_PROJECT_ID,
   DCL_RMS_FULL_PROJECT_KEY,
   DCL_RMS_GATE_TITLE,
-} from "@/scripts/dcl-revenue-management.data";
+} from "@/app/projects/dcl-revenue-management/types/dclRevenueManagementContent";
 
 function hasDclHeaderShape(
   project: unknown,
