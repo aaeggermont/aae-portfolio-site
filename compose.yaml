@@ -1,0 +1,19 @@
+services:
+  portfolio:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aae-portfolio-dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - portfolio_node_modules:/app/node_modules
+      - portfolio_next_cache:/app/.next
+    environment:
+      NODE_ENV: development
+
+volumes:
+  portfolio_node_modules:
+  portfolio_next_cache:
