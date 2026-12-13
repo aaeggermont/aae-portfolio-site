@@ -8,10 +8,7 @@ import {
   layoutContentContainerSx,
 } from "@/app/projects/dcl-revenue-management/layoutConfig";
 import { DCL_COLORS, dclType } from "@/app/projects/dcl-revenue-management/typography";
-import {
-  dclRevenueManagementDataProject,
-  type DclRevenueManagementDataProjectDocument,
-} from "@/scripts/dcl-revenue-management.data";
+import type { DclRevenueManagementDataProjectDocument } from "@/app/projects/dcl-revenue-management/types/dclRevenueManagementContent";
 import ProjectImage from "@/lib/media/ProjectImage";
 
 type ProjectHeaderProps = {
@@ -30,10 +27,7 @@ export default function ProjectHeader({ data, onReady }: ProjectHeaderProps) {
     onReady?.();
   }, [onReady]);
 
-  const safeData =
-    data && typeof data.banner?.objectPath === "string"
-      ? data
-      : dclRevenueManagementDataProject.projectHeader;
+  const safeData = data;
 
   useEffect(() => {
     reportedReadyRef.current = false;
