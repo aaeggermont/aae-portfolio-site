@@ -25,5 +25,8 @@ export const PETUNIA_BODY_FONT =
 export const PETUNIA_LITERARY_FONT =
   'var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif';
 
+/** Shared editorial column. Later sections align to this measure. */
+export const PETUNIA_EDITORIAL_COLUMN = 760;
+
 /** Shared ease for the hero fade and title blur-in. */
 export const PETUNIA_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
