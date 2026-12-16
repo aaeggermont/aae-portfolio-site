@@ -16,7 +16,7 @@ import { FUTURE_MARINE_SCIENCE_FOOTER_THEME } from "@/app/projects/future-marine
 import { FUTURE_MARINE_SCIENCE_HEADER_THEME } from "@/app/projects/future-marine-science/headerTheme";
 import { subscribeFutureMarineScienceProject } from "@/app/projects/future-marine-science/lib/future-marine-science.firestore";
 import { PETUNIA_BODY_FONT, petuniaColor } from "@/app/projects/future-marine-science/theme";
-import type { FutureMarineScienceContent } from "@/app/projects/future-marine-science/types/futureMarineScienceContent";
+import type { FutureMarineScienceProjectDocument } from "@/app/projects/future-marine-science/lib/future-marine-science.firestore";
 import { layoutState } from "@/app/(public)/layout-state";
 import { defaultHeaderState, headerState } from "@/components/Header/HeaderState";
 import { defaultFooterState, footerState } from "@/components/Footer/FooterState";
@@ -25,7 +25,7 @@ export function FutureMarineSciencePage() {
   const setLayoutState = useSetAtom(layoutState);
   const setHeaderState = useSetAtom(headerState);
   const setFooterState = useSetAtom(footerState);
-  const [project, setProject] = useState<FutureMarineScienceContent | null>(null);
+  const [project, setProject] = useState<FutureMarineScienceProjectDocument | null>(null);
   const [hasError, setHasError] = useState(false);
 
   useEffect(() => {
@@ -81,11 +81,19 @@ export function FutureMarineSciencePage() {
         ) : project?.hero ? (
           <>
             <HeroSection hero={project.hero} />
-            <CinematicIntro />
-            <OpeningPassage />
-            <ClosingPassage />
-            <EditorialStatement />
-            <NarrativeClose />
+            {project.heroStill ? <CinematicIntro still={project.heroStill} /> : null}
+            {project.openingPassage ? (
+              <OpeningPassage passage={project.openingPassage} />
+            ) : null}
+            {project.closingPassage ? (
+              <ClosingPassage passage={project.closingPassage} />
+            ) : null}
+            {project.editorialStatement ? (
+              <EditorialStatement statement={project.editorialStatement} />
+            ) : null}
+            {project.narrativeClose ? (
+              <NarrativeClose narrative={project.narrativeClose} />
+            ) : null}
           </>
         ) : (
           <Box sx={{ minHeight: "100svh" }} />
