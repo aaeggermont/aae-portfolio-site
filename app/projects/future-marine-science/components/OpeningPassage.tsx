@@ -9,15 +9,10 @@ import {
   PETUNIA_LITERARY_FONT,
   petuniaColor,
 } from "@/app/projects/future-marine-science/theme";
+import type { FutureMarineScienceOpeningPassage } from "@/scripts/project-11.data";
 import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 
 const REVEAL_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-
-const PASSAGE = [
-  "For years, a marine scientist has followed the journeys of Petunia, a shark whose movements and behavior have been the subject of his ongoing research. Through a scientific tracking tag attached to her, he has been able to follow her travels across vast expanses of the ocean, gradually uncovering the mysteries of the world she inhabits.",
-  "His companion in this scientific endeavor is Kavery, an artificial intelligence research assistant with whom he interacts as naturally as he would with another scientist.",
-  "Within the quiet surroundings of his laboratory, conversations with Kavery transform complex scientific data into immersive visual experiences, bringing Petunia's distant underwater world into the space around him.",
-] as const;
 
 const paragraphSx = {
   m: 0,
@@ -86,7 +81,11 @@ function FadeUp({
   );
 }
 
-export default function OpeningPassage() {
+type OpeningPassageProps = {
+  passage: FutureMarineScienceOpeningPassage;
+};
+
+export default function OpeningPassage({ passage }: OpeningPassageProps) {
   return (
     <Box
       component="section"
@@ -144,7 +143,7 @@ export default function OpeningPassage() {
               },
             }}
           >
-            Somewhere in the future…
+            {passage.heading}
           </Typography>
         </FadeUp>
 
@@ -159,7 +158,7 @@ export default function OpeningPassage() {
             },
           }}
         >
-          {PASSAGE.map((paragraph, index) => (
+          {passage.paragraphs.map((paragraph, index) => (
             <FadeUp key={paragraph.slice(0, 24)} delay={index * 0.05}>
               <Typography
                 component="p"
