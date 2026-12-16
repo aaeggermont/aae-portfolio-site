@@ -10,38 +10,14 @@ import {
   PETUNIA_LITERARY_FONT,
   petuniaColor,
 } from "@/app/projects/future-marine-science/theme";
+import type {
+  FutureMarineScienceAttribution,
+  FutureMarineScienceNarrativeClose,
+} from "@/scripts/project-11.data";
 import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 
 const ENTRANCE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const RULE_COLOR = "rgba(121, 198, 189, 0.8)";
-
-const PARAGRAPHS = [
-  "traces its origins to a collaborative graduate capstone project conducted in 2021 as part of the Master's program in Human Centered Design & Engineering at the University of Washington.",
-  "The original research explored possible futures of scientific collaboration, knowledge sharing and discovery through speculative design and design fiction.",
-  "Five years later, I am revisiting and reimagining this work in the context of contemporary artificial intelligence, emerging technologies and immersive digital storytelling.",
-  "This ongoing creative exploration seeks to bring a possible future into the present, transforming speculative ideas into experiences that can be examined, questioned, discussed and tested.",
-] as const;
-
-const ATTRIBUTION = [
-  {
-    label: "Original research",
-    year: "2021",
-    lines: [
-      "University of Washington",
-      "Human Centered Design & Engineering",
-      "Collaborative Graduate Capstone",
-    ],
-  },
-  {
-    label: "Creative reimagining",
-    year: "2026\u20132027",
-    lines: [
-      "Antonio Aranda Eggermont",
-      "Speculative Design & Digital Storytelling",
-      "Work in Progress",
-    ],
-  },
-] as const;
 
 const paragraphSx = {
   m: 0,
@@ -112,7 +88,7 @@ function AttributionColumn({
   label,
   year,
   lines,
-}: (typeof ATTRIBUTION)[number]) {
+}: FutureMarineScienceAttribution) {
   return (
     <Box>
       <Typography
@@ -190,7 +166,17 @@ function AttributionColumn({
   );
 }
 
-export default function NarrativeClose() {
+type NarrativeCloseProps = {
+  narrative: FutureMarineScienceNarrativeClose;
+};
+
+function leadRemainder(paragraph: string, leadIn: string) {
+  if (!paragraph.startsWith(leadIn)) return paragraph;
+  return paragraph.slice(leadIn.length).replace(/^\s+/, "");
+}
+
+export default function NarrativeClose({ narrative }: NarrativeCloseProps) {
+  const [firstParagraph, ...followingParagraphs] = narrative.paragraphs;
   return (
     <Box
       component="section"
@@ -230,7 +216,7 @@ export default function NarrativeClose() {
               },
             }}
           >
-            The research behind the fiction
+            {narrative.eyebrow}
           </Typography>
         </Entrance>
 
@@ -255,7 +241,7 @@ export default function NarrativeClose() {
               },
             }}
           >
-            Grounded in research.
+            {narrative.heading}
             <Box
               component="span"
               sx={{
@@ -266,7 +252,7 @@ export default function NarrativeClose() {
                 color: petuniaColor("cyan", 0.9),
               }}
             >
-              Imagined through design.
+              {narrative.headingEmphasis}
             </Box>
           </Typography>
         </Entrance>
@@ -309,33 +295,29 @@ export default function NarrativeClose() {
                   color: petuniaColor("pearl"),
                 }}
               >
-                Where is Petunia?
+                {narrative.leadIn}
               </Box>{" "}
-              {PARAGRAPHS[0]}
+              {leadRemainder(firstParagraph ?? "", narrative.leadIn)}
             </Typography>
           </Entrance>
-          <Entrance delay={0.05}>
-            <Typography component="p" sx={paragraphSx}>
-              {PARAGRAPHS[1]}
-            </Typography>
-          </Entrance>
-          <Entrance delay={0.1}>
-            <Typography component="p" sx={paragraphSx}>
-              {PARAGRAPHS[2]}
-            </Typography>
-          </Entrance>
-          <Entrance delay={0.15}>
-            <Typography
-              component="p"
-              sx={{
-                ...paragraphSx,
-                fontStyle: "italic",
-                color: petuniaColor("pearl"),
-              }}
-            >
-              {PARAGRAPHS[3]}
-            </Typography>
-          </Entrance>
+          {followingParagraphs.map((paragraph, index) => {
+            const isClosingThought = index === followingParagraphs.length - 1;
+            return (
+              <Entrance key={paragraph.slice(0, 24)} delay={(index + 1) * 0.05}>
+                <Typography
+                  component="p"
+                  sx={{
+                    ...paragraphSx,
+                    ...(isClosingThought
+                      ? { fontStyle: "italic", color: petuniaColor("pearl") }
+                      : null),
+                  }}
+                >
+                  {paragraph}
+                </Typography>
+              </Entrance>
+            );
+          })}
         </Box>
 
         <Entrance>
@@ -371,7 +353,7 @@ export default function NarrativeClose() {
                 },
               }}
             >
-              {ATTRIBUTION.map((column) => (
+              {narrative.attribution.map((column) => (
                 <AttributionColumn key={column.label} {...column} />
               ))}
             </Box>
