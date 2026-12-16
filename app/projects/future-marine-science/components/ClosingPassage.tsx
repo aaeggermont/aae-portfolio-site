@@ -10,6 +10,7 @@ import {
   PETUNIA_LITERARY_FONT,
   petuniaColor,
 } from "@/app/projects/future-marine-science/theme";
+import type { FutureMarineScienceClosingPassage } from "@/scripts/project-11.data";
 import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 
 /** About 12 points lighter than the accent cyan (175 50% 69%). */
@@ -72,7 +73,12 @@ function SnapSentence({
   );
 }
 
-export default function ClosingPassage() {
+type ClosingPassageProps = {
+  passage: FutureMarineScienceClosingPassage;
+};
+
+export default function ClosingPassage({ passage }: ClosingPassageProps) {
+  const [first, second, third] = passage.sentences;
   return (
     <Box
       component="section"
@@ -109,7 +115,7 @@ export default function ClosingPassage() {
             textAlign: "center",
           }}
         >
-          But one day, something unexpected happens.
+          {first}
         </SnapSentence>
 
         <SnapSentence
@@ -128,7 +134,7 @@ export default function ClosingPassage() {
             },
           }}
         >
-          Petunia disappears without explanation.
+          {second}
         </SnapSentence>
 
         <SnapSentence
@@ -148,7 +154,7 @@ export default function ClosingPassage() {
             },
           }}
         >
-          Where is Petunia?
+          {third}
         </SnapSentence>
       </Box>
     </Box>
