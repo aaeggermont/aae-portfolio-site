@@ -1,0 +1,84 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import { useSetAtom } from "jotai";
+
+import AbyssalAtmosphere from "@/app/projects/future-marine-science/components/AbyssalAtmosphere";
+import HeroSection from "@/app/projects/future-marine-science/components/HeroSection";
+import { FUTURE_MARINE_SCIENCE_FOOTER_THEME } from "@/app/projects/future-marine-science/footerTheme";
+import { FUTURE_MARINE_SCIENCE_HEADER_THEME } from "@/app/projects/future-marine-science/headerTheme";
+import { subscribeFutureMarineScienceProject } from "@/app/projects/future-marine-science/lib/future-marine-science.firestore";
+import { PETUNIA_BODY_FONT, petuniaColor } from "@/app/projects/future-marine-science/theme";
+import type { FutureMarineScienceContent } from "@/app/projects/future-marine-science/types/futureMarineScienceContent";
+import { layoutState } from "@/app/(public)/layout-state";
+import { defaultHeaderState, headerState } from "@/components/Header/HeaderState";
+import { defaultFooterState, footerState } from "@/components/Footer/FooterState";
+
+export function FutureMarineSciencePage() {
+  const setLayoutState = useSetAtom(layoutState);
+  const setHeaderState = useSetAtom(headerState);
+  const setFooterState = useSetAtom(footerState);
+  const [project, setProject] = useState<FutureMarineScienceContent | null>(null);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setLayoutState({ isFullWidth: true });
+    setHeaderState({ ...FUTURE_MARINE_SCIENCE_HEADER_THEME });
+    setFooterState({ ...FUTURE_MARINE_SCIENCE_FOOTER_THEME });
+
+    return () => {
+      setLayoutState({ isFullWidth: false });
+      setHeaderState({ ...defaultHeaderState });
+      setFooterState({ ...defaultFooterState });
+    };
+  }, [setLayoutState, setHeaderState, setFooterState]);
+
+  useEffect(() => {
+    return subscribeFutureMarineScienceProject(
+      (nextProject) => {
+        setProject(nextProject);
+        setHasError(false);
+      },
+      () => {
+        setHasError(true);
+      },
+    );
+  }, []);
+
+  return (
+    <Box
+      sx={{
+        position: "relative",
+        flex: 1,
+        minHeight: "100svh",
+        overflowX: "hidden",
+        bgcolor: petuniaColor("abyss"),
+        color: petuniaColor("pearl"),
+        fontFamily: PETUNIA_BODY_FONT,
+      }}
+    >
+      <AbyssalAtmosphere />
+      <Box component="main" sx={{ position: "relative", zIndex: 1 }}>
+        {hasError ? (
+          <Box sx={{ minHeight: "100svh", display: "grid", placeItems: "center", px: 3 }}>
+            <Typography
+              sx={{
+                fontFamily: PETUNIA_BODY_FONT,
+                color: petuniaColor("mist"),
+                textAlign: "center",
+              }}
+            >
+              Unable to load this project. Please try again later.
+            </Typography>
+          </Box>
+        ) : project?.hero ? (
+          <HeroSection hero={project.hero} />
+        ) : (
+          <Box sx={{ minHeight: "100svh" }} />
+        )}
+      </Box>
+    </Box>
+  );
+}
