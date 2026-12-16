@@ -52,11 +52,11 @@ const sora = Sora({
   display: "swap",
 });
 
-/* Cormorant Garamond — Where Is Petunia literary subtitle. */
+/* Cormorant Garamond — Where Is Petunia literary type. */
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
-  style: "italic",
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
   variable: "--font-cormorant-garamond",
   display: "swap",
 });
