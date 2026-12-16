@@ -4,7 +4,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { keyframes } from "@mui/system";
 
-import type { FutureMarineScienceHero } from "@/app/projects/future-marine-science/types/futureMarineScienceContent";
+import type { FutureMarineScienceHero } from "@/scripts/project-11.data";
 import {
   PETUNIA_BODY_FONT,
   PETUNIA_EASE,
