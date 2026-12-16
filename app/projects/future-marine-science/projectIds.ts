@@ -1,0 +1,2 @@
+export const FUTURE_MARINE_SCIENCE_PROJECT_ID = 11;
+export const FUTURE_MARINE_SCIENCE_PROJECT_KEY = "project_11";
