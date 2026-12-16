@@ -33,6 +33,13 @@ export function Footer() {
       backgroundColor,
       logoFontColor,
       logoAccentColor,
+      kickerColor,
+      linkColor,
+      linkHoverColor,
+      activeColor,
+      nameColor,
+      metaColor,
+      activeUnderlineColor,
     } = useAtomValue(footerState);
 
     const footerThemeStyle = getFooterThemeStyle({
@@ -40,6 +47,13 @@ export function Footer() {
       fontColor,
       background,
       backgroundColor,
+      kickerColor,
+      linkColor,
+      linkHoverColor,
+      activeColor,
+      nameColor,
+      metaColor,
+      activeUnderlineColor,
     });
     const { primary: logoPrimaryColor, accent: resolvedLogoAccent } =
       resolveFooterLogoColors({
