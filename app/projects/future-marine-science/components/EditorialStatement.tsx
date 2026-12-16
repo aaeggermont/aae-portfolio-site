@@ -11,18 +11,13 @@ import {
   PETUNIA_LITERARY_FONT,
   petuniaColor,
 } from "@/app/projects/future-marine-science/theme";
+import type { FutureMarineScienceEditorialStatement } from "@/scripts/project-11.data";
 import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 
 const ENTRANCE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const PARAGRAPH_EASE = "cubic-bezier(0.2, 0.7, 0.25, 1)";
 
 const RULE_COLOR = "rgba(121, 198, 189, 0.8)";
-
-const PARAGRAPHS = [
-  "Imagine a future in which artificial intelligence becomes a trusted partner in scientific discovery, knowledge transcends geographical and disciplinary boundaries, and emerging technologies transform how scientists explore and understand the natural world.",
-  "Petunia is an exploration of that possible future through speculative design, design fiction and cinematic storytelling.",
-  "Rather than predicting what the future will be, Petunia invites us to experience, question and discuss what it could become.",
-] as const;
 
 const paragraphSx = {
   m: 0,
@@ -143,7 +138,11 @@ function StatementParagraph({
   );
 }
 
-export default function EditorialStatement() {
+type EditorialStatementProps = {
+  statement: FutureMarineScienceEditorialStatement;
+};
+
+export default function EditorialStatement({ statement }: EditorialStatementProps) {
   return (
     <Box
       component="section"
@@ -183,7 +182,7 @@ export default function EditorialStatement() {
               },
             }}
           >
-            Envisioning possible futures
+            {statement.eyebrow}
           </Typography>
         </Entrance>
 
@@ -208,7 +207,7 @@ export default function EditorialStatement() {
               },
             }}
           >
-            What if we could experience the future of marine science{" "}
+            {statement.heading}{" "}
             <Box
               component="em"
               sx={{
@@ -217,7 +216,7 @@ export default function EditorialStatement() {
                 color: petuniaColor("cyan", 0.9),
               }}
             >
-              before it exists?
+              {statement.headingEmphasis}
             </Box>
           </Typography>
         </Entrance>
@@ -252,10 +251,10 @@ export default function EditorialStatement() {
               },
             }}
           >
-            {PARAGRAPHS[0]}
+            {statement.paragraphs[0]}
           </StatementParagraph>
           <StatementParagraph delay={0.28} sx={{ color: "#d8ded9" }}>
-            {PARAGRAPHS[1]}
+            {statement.paragraphs[1]}
           </StatementParagraph>
           <StatementParagraph
             delay={0.56}
@@ -264,7 +263,7 @@ export default function EditorialStatement() {
               color: petuniaColor("pearl"),
             }}
           >
-            {PARAGRAPHS[2]}
+            {statement.paragraphs[2]}
           </StatementParagraph>
         </Box>
       </Box>
