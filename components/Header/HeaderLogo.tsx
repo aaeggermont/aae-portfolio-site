@@ -60,17 +60,17 @@ export function HeaderLogo({
       role="img"
       aria-label={alt}
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 200 81"
+      viewBox="11.34 0 175.28 81"
       width={maxW}
       height={maxH}
-      preserveAspectRatio="xMidYMid meet"
+      preserveAspectRatio="xMinYMid meet"
       style={{
         display: "block",
         width: maxW,
         height: "auto",
         maxWidth: maxW,
         maxHeight: maxH,
-        aspectRatio: "200 / 81",
+        aspectRatio: "175.28 / 81",
         flexShrink: 0,
       }}
     >

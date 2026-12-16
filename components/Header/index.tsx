@@ -1,5 +1,6 @@
 "use client";
 
+import { RESUME_PDF_HREF } from "./navConfig";
 import { HeaderMobile } from "./HeaderMobile";
 import { HeaderDesktop } from "./HeaderDesktop";
 import { defaultHeaderState, headerState } from "./HeaderState";
@@ -42,7 +43,7 @@ export default function Header({
     logoAccentColor,
   };
 
-  const resumeHref = "/resume/AntonioEggermontResume-2024.pdf";
+  const resumeHref = RESUME_PDF_HREF;
   const useStickyHomeHeader =
     (pathname === "/" || pathname.startsWith("/aboutme")) &&
     position === defaultHeaderState.position;

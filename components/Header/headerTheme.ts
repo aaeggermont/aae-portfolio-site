@@ -11,7 +11,7 @@ export const HEADER_SIDEBAR_LOGO_ACCENT = "#01a4e1" as const;
  * Mobile sidebar typography — single place to edit drawer type.
  * Applied as CSS variables on `.sidenav_menu` (consumed in `header.module.scss`).
  *
- * Nav links = Home, About Me, My Work, Resume, Contact.
+ * Nav links = Home, About Me, My Work, Resume.
  * Use `navFontSize` / `navFontWeight` for those options (not `baseFontSize`).
  */
 export const HEADER_SIDEBAR_TYPOGRAPHY = {
@@ -27,7 +27,7 @@ export const HEADER_SIDEBAR_TYPOGRAPHY = {
   nameFontSize: "18px",
   nameLineHeight: "1.3",
 
-  /** Nav options: Home, About Me, My Work, Resume, Contact */
+  /** Nav options: Home, About Me, My Work, Resume */
   navFontFamily: "var(--font-poppins), sans-serif",
   /** Change this to adjust link weight (e.g. 400, 500, 600, 700). */
   navFontWeight: 400,

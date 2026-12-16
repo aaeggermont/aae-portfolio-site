@@ -4,6 +4,8 @@ import {
   type HomeNavKey,
 } from "@/lib/home/homeAnchors";
 
+export const RESUME_PDF_HREF = "/resume/AntonioEggermontResume-2024.pdf";
+
 export type HeaderNavKey = "home" | "about" | "work" | "resume" | "contact";
 
 export type HeaderNavItem = {
@@ -20,7 +22,6 @@ export const HEADER_NAV_ITEMS: readonly HeaderNavItem[] = [
   { key: "about", label: "About Me", path: "/aboutme" },
   { key: "work", label: "My Work", path: "/mywork" },
   { key: "resume", label: "Resume", download: true },
-  { key: "contact", label: "Contact", path: "/contact" },
 ] as const;
 
 function isSectionNavKey(key: HeaderNavKey): key is HomeNavKey {
