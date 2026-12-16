@@ -1,18 +1,18 @@
 import Box from "@mui/material/Box";
 
+import type { FutureMarineScienceHeroStill } from "@/scripts/project-11.data";
 import { buildPublicStorageUrl } from "@/lib/firebase/publicStorageUrl";
 
-const HERO_STILL_PATH = "projects/project_11/WhereIsPeduniaHeroPreviewImage.png";
+type HeroStillProps = {
+  still: FutureMarineScienceHeroStill;
+};
 
-const HERO_STILL_ALT =
-  "A marine scientist at work in a futuristic laboratory, beside a volumetric holographic projection of a shark named Petunia.";
-
-export default function HeroStill() {
+export default function HeroStill({ still }: HeroStillProps) {
   return (
     <Box
       component="img"
-      src={buildPublicStorageUrl(HERO_STILL_PATH)}
-      alt={HERO_STILL_ALT}
+      src={buildPublicStorageUrl(still.objectPath)}
+      alt={still.alt}
       draggable={false}
       sx={{
         position: "absolute",
