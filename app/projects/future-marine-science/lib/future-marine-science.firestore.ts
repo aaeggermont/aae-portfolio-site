@@ -2,9 +2,11 @@ import { db } from "@/firebase";
 import { doc, onSnapshot } from "firebase/firestore";
 
 import { FUTURE_MARINE_SCIENCE_PROJECT_KEY } from "@/app/projects/future-marine-science/projectIds";
-import type { FutureMarineScienceContent } from "@/app/projects/future-marine-science/types/futureMarineScienceContent";
+import type { FutureMarineScienceDataProjectDocument } from "@/scripts/project-11.data";
 
 export const FUTURE_MARINE_SCIENCE_COLLECTION = "projects_content";
+
+export type FutureMarineScienceProjectDocument = FutureMarineScienceDataProjectDocument;
 
 const NESTED_ARRAY_WRAPPER_KEY = "__firestoreNestedArray";
 
@@ -32,7 +34,7 @@ function decodeFirestoreNestedArrays(value: unknown): unknown {
 }
 
 export function subscribeFutureMarineScienceProject(
-  onData: (project: FutureMarineScienceContent) => void,
+  onData: (project: FutureMarineScienceProjectDocument) => void,
   onError: (error: Error) => void,
 ): () => void {
   const docRef = doc(
@@ -59,7 +61,7 @@ export function subscribeFutureMarineScienceProject(
           );
         }
 
-        onData(decodeFirestoreNestedArrays(content) as FutureMarineScienceContent);
+        onData(decodeFirestoreNestedArrays(content) as FutureMarineScienceProjectDocument);
       } catch (err) {
         onError(err instanceof Error ? err : new Error("Unknown snapshot parsing error"));
       }
