@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 
 import HeroStill from "@/app/projects/future-marine-science/components/HeroStill";
+import type { FutureMarineScienceHeroStill } from "@/scripts/project-11.data";
 import { breakpointMediaQuery } from "@/lib/responsive/breakpoints";
 
 /** Phones stay at 4/5 until this step. The site's `sm` breakpoint is 360px. */
@@ -41,7 +42,11 @@ function frameScrollProgress(frame: HTMLElement) {
   return Math.min(1, Math.max(0, progress));
 }
 
-export default function CinematicIntro() {
+type CinematicIntroProps = {
+  still: FutureMarineScienceHeroStill;
+};
+
+export default function CinematicIntro({ still }: CinematicIntroProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
@@ -170,7 +175,7 @@ export default function CinematicIntro() {
               },
             }}
           >
-            <HeroStill />
+            <HeroStill still={still} />
           </Box>
         </Box>
       </Box>
