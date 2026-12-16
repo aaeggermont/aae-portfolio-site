@@ -6,7 +6,12 @@ import Typography from "@mui/material/Typography";
 import { useSetAtom } from "jotai";
 
 import AbyssalAtmosphere from "@/app/projects/future-marine-science/components/AbyssalAtmosphere";
+import CinematicIntro from "@/app/projects/future-marine-science/components/CinematicIntro";
+import ClosingPassage from "@/app/projects/future-marine-science/components/ClosingPassage";
+import EditorialStatement from "@/app/projects/future-marine-science/components/EditorialStatement";
+import NarrativeClose from "@/app/projects/future-marine-science/components/NarrativeClose";
 import HeroSection from "@/app/projects/future-marine-science/components/HeroSection";
+import OpeningPassage from "@/app/projects/future-marine-science/components/OpeningPassage";
 import { FUTURE_MARINE_SCIENCE_FOOTER_THEME } from "@/app/projects/future-marine-science/footerTheme";
 import { FUTURE_MARINE_SCIENCE_HEADER_THEME } from "@/app/projects/future-marine-science/headerTheme";
 import { subscribeFutureMarineScienceProject } from "@/app/projects/future-marine-science/lib/future-marine-science.firestore";
@@ -74,7 +79,14 @@ export function FutureMarineSciencePage() {
             </Typography>
           </Box>
         ) : project?.hero ? (
-          <HeroSection hero={project.hero} />
+          <>
+            <HeroSection hero={project.hero} />
+            <CinematicIntro />
+            <OpeningPassage />
+            <ClosingPassage />
+            <EditorialStatement />
+            <NarrativeClose />
+          </>
         ) : (
           <Box sx={{ minHeight: "100svh" }} />
         )}
