@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useSetAtom } from "jotai";
@@ -12,6 +12,7 @@ import EditorialStatement from "@/app/projects/future-marine-science/components/
 import NarrativeClose from "@/app/projects/future-marine-science/components/NarrativeClose";
 import HeroSection from "@/app/projects/future-marine-science/components/HeroSection";
 import OpeningPassage from "@/app/projects/future-marine-science/components/OpeningPassage";
+import SurfaceControl from "@/app/projects/future-marine-science/components/SurfaceControl";
 import { FUTURE_MARINE_SCIENCE_FOOTER_THEME } from "@/app/projects/future-marine-science/footerTheme";
 import { FUTURE_MARINE_SCIENCE_HEADER_THEME } from "@/app/projects/future-marine-science/headerTheme";
 import { subscribeFutureMarineScienceProject } from "@/app/projects/future-marine-science/lib/future-marine-science.firestore";
@@ -27,6 +28,7 @@ export function FutureMarineSciencePage() {
   const setFooterState = useSetAtom(footerState);
   const [project, setProject] = useState<FutureMarineScienceProjectDocument | null>(null);
   const [hasError, setHasError] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLayoutState({ isFullWidth: true });
@@ -54,6 +56,7 @@ export function FutureMarineSciencePage() {
 
   return (
     <Box
+      ref={pageRef}
       sx={{
         position: "relative",
         flex: 1,
@@ -99,6 +102,9 @@ export function FutureMarineSciencePage() {
           <Box sx={{ minHeight: "100svh" }} />
         )}
       </Box>
+      {!hasError && project?.hero?.surfaceLabel ? (
+        <SurfaceControl label={project.hero.surfaceLabel} boundaryRef={pageRef} />
+      ) : null}
     </Box>
   );
 }
