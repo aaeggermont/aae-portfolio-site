@@ -15,6 +15,18 @@ export type FooterStateValue = {
   logoFontColor?: string;
   /** When set, overrides brand cyan logo accent. */
   logoAccentColor?: string;
+  /** “Navigation” label. Falls back to the light or dark default. */
+  kickerColor?: string;
+  /** Home, About Me, and the other links. */
+  linkColor?: string;
+  linkHoverColor?: string;
+  /** The link for the page you are on. */
+  activeColor?: string;
+  /** Name under the logo. */
+  nameColor?: string;
+  /** Copyright line. */
+  metaColor?: string;
+  activeUnderlineColor?: string;
 };
 
 /** Subset project routes pass via `setFooterState`. */
@@ -26,6 +38,13 @@ export type ProjectFooterTheme = Pick<
   | "fontColor"
   | "logoFontColor"
   | "logoAccentColor"
+  | "kickerColor"
+  | "linkColor"
+  | "linkHoverColor"
+  | "activeColor"
+  | "nameColor"
+  | "metaColor"
+  | "activeUnderlineColor"
 >;
 
 export const defaultFooterState: FooterStateValue = {

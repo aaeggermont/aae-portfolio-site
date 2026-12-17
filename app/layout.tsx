@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { AppProviders } from "./providers";
 import "../styles/globals.scss";
 import { PAGE_CANVAS } from "@/lib/theme/pageCanvas";
+import { Cormorant_Garamond, IBM_Plex_Sans, Inter, Maven_Pro, Poppins, Montserrat, Figtree, Sora } from "next/font/google";
 import localFont from "next/font/local";
 import Header from '@/components/Header';
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
@@ -62,14 +63,19 @@ const inter = localFont({
 });
 
 /* Sora — Spotify Music Groups Session headings. */
-const sora = localFont({
-  src: [
-    { path: "./fonts/Sora-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Sora-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/Sora-600.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/Sora-700.woff2", weight: "700", style: "normal" },
-  ],
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sora",
+  display: "swap",
+});
+
+/* Cormorant Garamond — Where Is Petunia literary type. */
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant-garamond",
   display: "swap",
 });
 
@@ -152,7 +158,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${montserrat.variable} ${figtree.variable} ${satoshi.variable} ${sourceSans3.variable} ${ibmPlexSans.variable} ${inter.variable} ${sora.variable} ${mavenPro.variable}`}
+      className={`${poppins.variable} ${montserrat.variable} ${figtree.variable} ${satoshi.variable} ${sourceSans3.variable} ${ibmPlexSans.variable} ${inter.variable} ${sora.variable} ${cormorantGaramond.variable} ${mavenPro.variable}`}
       style={{ ["--page-canvas" as string]: PAGE_CANVAS }}
     >
       <Aos/>

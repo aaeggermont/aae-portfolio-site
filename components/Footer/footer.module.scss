@@ -147,7 +147,7 @@
       font-size: 1rem;
       font-weight: 600;
       line-height: normal;
-      color: hsl(203 85% 20%);
+      color: var(--footer-name-color, hsl(203 85% 20%));
     }
 
     .copyright_rights {
@@ -155,7 +155,7 @@
       font-size: 0.875rem;
       font-weight: 400;
       line-height: normal;
-      color: hsl(0 0% 45.1%);
+      color: var(--footer-meta-color, hsl(0 0% 45.1%));
     }
   }
 
@@ -170,12 +170,15 @@
     justify-content: center;
     gap: 0;
     justify-self: end;
+    /* The label’s letter-spacing lands on the end of the footer rule. Hold it in. */
+    padding-right: 3rem;
 
     @media #{$sm}, #{$xs} {
       width: auto;
       height: auto;
       align-items: center;
       justify-self: center;
+      padding-right: 0;
     }
 
     .navigation-title {
@@ -186,7 +189,7 @@
       line-height: 1.2;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: hsl(203 85% 20%);
+      color: var(--footer-kicker-color, hsl(203 85% 20%));
       text-align: left;
 
       @media #{$sm}, #{$xs} {
@@ -195,13 +198,13 @@
     }
 
     .active_link {
-      color: hsl(203 85% 20%);
+      color: var(--footer-active-color, hsl(203 85% 20%));
       font-weight: 400;
-      border-bottom: 2px solid hsl(38 92% 50%);
+      border-bottom: 2px solid var(--footer-active-underline-color, hsl(38 92% 50%));
       padding-bottom: 2px;
 
       &:hover {
-        color: hsl(203 85% 20%);
+        color: var(--footer-active-color, hsl(203 85% 20%));
       }
     }
 
@@ -223,11 +226,11 @@
         font-weight: 400;
         line-height: 1.2;
         text-decoration: none;
-        color: hsl(0 0% 45.1%);
+        color: var(--footer-link-color, hsl(0 0% 45.1%));
         transition: color 0.15s ease;
 
         &:hover {
-          color: hsl(200 91% 33%);
+          color: var(--footer-link-hover-color, hsl(200 91% 33%));
         }
       }
     }

@@ -6,6 +6,8 @@ import Typography from "@mui/material/Typography";
 
 import { FindingNemoPage } from "@/app/projects/finding-nemo/FindingNemoPage";
 import {
+  FINDING_NEMO_PROJECT_ID,
+  FINDING_NEMO_PROJECT_KEY,
   subscribeFindingNemoProject,
   type FindingNemoProjectDocument,
 } from "@/app/projects/finding-nemo/lib/finding-nemo.firestore";
@@ -14,8 +16,6 @@ import { LandingSplash } from "@/components/LandingSplash/LandingSplash";
 import ProjectAccessGate from "@/lib/access/ProjectAccessGate";
 import { useLoadingSplash } from "@/lib/loadingSplash/useLoadingSplash";
 
-const PROJECT_ID = 2;
-const PROJECT_KEY = "project_2";
 const GATE_TITLE = "Finding Nemo: Shark Scenes";
 
 function FindingNemoRouteContent() {
@@ -121,8 +121,8 @@ function FindingNemoRouteContent() {
 export default function FindingNemoRoute() {
   return (
     <ProjectAccessGate
-      projectId={PROJECT_ID}
-      projectKey={PROJECT_KEY}
+      projectId={FINDING_NEMO_PROJECT_ID}
+      projectKey={FINDING_NEMO_PROJECT_KEY}
       title={GATE_TITLE}
     >
       <FindingNemoRouteContent />

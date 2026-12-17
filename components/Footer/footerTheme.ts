@@ -115,7 +115,49 @@ export type FooterThemeOptions = {
   /** CSS `background` (solid or gradient); wins over `backgroundColor`. */
   background?: string;
   backgroundColor?: string;
+  kickerColor?: string;
+  linkColor?: string;
+  linkHoverColor?: string;
+  activeColor?: string;
+  nameColor?: string;
+  metaColor?: string;
+  activeUnderlineColor?: string;
 };
+
+/**
+ * Light footer keeps the navy and gray. A dark footer lifts the same roles
+ * with translucent white so the type takes on the background instead of
+ * sitting on it as a flat gray.
+ */
+const FOOTER_LABEL_LIGHT = {
+  kicker: "hsl(203 85% 20%)",
+  link: "hsl(0 0% 45.1%)",
+  linkHover: "hsl(200 91% 33%)",
+  active: "hsl(203 85% 20%)",
+  name: "hsl(203 85% 20%)",
+  meta: "hsl(0 0% 45.1%)",
+} as const;
+
+const FOOTER_LABEL_DARK = {
+  kicker: "hsl(0 0% 100% / 0.72)",
+  link: "hsl(0 0% 100% / 0.62)",
+  linkHover: "hsl(0 0% 100% / 0.92)",
+  active: "hsl(0 0% 100% / 0.92)",
+  name: "hsl(0 0% 100% / 0.86)",
+  meta: "hsl(0 0% 100% / 0.52)",
+} as const;
+
+function footerLabelColors(options: FooterThemeOptions) {
+  const palette = options.isDark ? FOOTER_LABEL_DARK : FOOTER_LABEL_LIGHT;
+  return {
+    kicker: options.kickerColor ?? palette.kicker,
+    link: options.linkColor ?? palette.link,
+    linkHover: options.linkHoverColor ?? palette.linkHover,
+    active: options.activeColor ?? palette.active,
+    name: options.nameColor ?? palette.name,
+    meta: options.metaColor ?? palette.meta,
+  };
+}
 
 export function resolveFooterTextColor(options: FooterThemeOptions = {}): string {
   if (options.isDark) {
@@ -155,12 +197,21 @@ export function resolveFooterLogoColors(options: {
 export function getFooterThemeStyle(
   options: FooterThemeOptions = {},
 ): CSSProperties {
+  const labels = footerLabelColors(options);
+
   return {
     ...footerTypographyStyle,
     ...footerMobileLayoutStyle,
     "--footer-text-color": resolveFooterTextColor(options),
     "--footer-border-color": resolveFooterBorderColor(options),
     "--footer-background": resolveFooterBackground(options),
-    "--footer-active-underline-color": FOOTER_COLORS.activeUnderline,
+    "--footer-kicker-color": labels.kicker,
+    "--footer-link-color": labels.link,
+    "--footer-link-hover-color": labels.linkHover,
+    "--footer-active-color": labels.active,
+    "--footer-name-color": labels.name,
+    "--footer-meta-color": labels.meta,
+    "--footer-active-underline-color":
+      options.activeUnderlineColor ?? FOOTER_COLORS.activeUnderline,
   } as CSSProperties;
 }
