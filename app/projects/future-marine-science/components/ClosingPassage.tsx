@@ -23,7 +23,7 @@ function SnapSentence({
   sx,
 }: {
   children: ReactNode;
-  sx: SxProps<Theme>;
+  sx?: SxProps<Theme>;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [shown, setShown] = useState(false);
@@ -50,23 +50,26 @@ function SnapSentence({
     return () => observer.disconnect();
   }, []);
 
+  const transitionSx: SxProps<Theme> = {
+    opacity: shown ? 1 : 0,
+    transform: shown ? "none" : "translateY(24px)",
+    transition: `opacity 0.45s ${SNAP_EASE}, transform 0.45s ${SNAP_EASE}`,
+    "@media (prefers-reduced-motion: reduce)": {
+      opacity: 1,
+      transform: "none",
+      transition: "none",
+    },
+  };
+
+  const mergedSx: SxProps<Theme> = Array.isArray(sx)
+    ? [...sx, transitionSx]
+    : [sx, transitionSx];
+
   return (
     <Typography
       component="p"
       ref={ref}
-      sx={[
-        sx,
-        {
-          opacity: shown ? 1 : 0,
-          transform: shown ? "none" : "translateY(24px)",
-          transition: `opacity 0.45s ${SNAP_EASE}, transform 0.45s ${SNAP_EASE}`,
-          "@media (prefers-reduced-motion: reduce)": {
-            opacity: 1,
-            transform: "none",
-            transition: "none",
-          },
-        },
-      ]}
+      sx={mergedSx}
     >
       {children}
     </Typography>

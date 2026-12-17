@@ -114,24 +114,26 @@ function StatementParagraph({
     return () => observer.disconnect();
   }, []);
 
+  const transitionSx: SxProps<Theme> = {
+    opacity: revealed ? 1 : 0,
+    transform: revealed ? "none" : "translateY(9px)",
+    transition: `opacity 1.15s ${PARAGRAPH_EASE} ${delay}s, transform 1.15s ${PARAGRAPH_EASE} ${delay}s`,
+    "@media (prefers-reduced-motion: reduce)": {
+      opacity: 1,
+      transform: "none",
+      transition: "none",
+    },
+  };
+
+  const mergedSx: SxProps<Theme> = Array.isArray(sx)
+    ? [paragraphSx, ...sx, transitionSx]
+    : [paragraphSx, sx, transitionSx];
+
   return (
     <Typography
       component="p"
       ref={ref}
-      sx={[
-        paragraphSx,
-        ...(sx ? [sx] : []),
-        {
-          opacity: revealed ? 1 : 0,
-          transform: revealed ? "none" : "translateY(9px)",
-          transition: `opacity 1.15s ${PARAGRAPH_EASE} ${delay}s, transform 1.15s ${PARAGRAPH_EASE} ${delay}s`,
-          "@media (prefers-reduced-motion: reduce)": {
-            opacity: 1,
-            transform: "none",
-            transition: "none",
-          },
-        },
-      ]}
+      sx={mergedSx}
     >
       {children}
     </Typography>
