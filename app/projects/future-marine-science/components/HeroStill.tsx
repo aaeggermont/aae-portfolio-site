@@ -40,7 +40,7 @@ export default function HeroStill({ still }: HeroStillProps) {
         src={desktopSrc}
         alt={still.alt}
         draggable={false}
-        loading="lazy"
+        fetchPriority="high"
         decoding="async"
         sx={{
           width: "100%",
