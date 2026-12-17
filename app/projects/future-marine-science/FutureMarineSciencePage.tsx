@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useSetAtom } from "jotai";
 
-// import AbyssalAtmosphere from "@/app/projects/future-marine-science/components/AbyssalAtmosphere";
+import AbyssalAtmosphere from "@/app/projects/future-marine-science/components/AbyssalAtmosphere";
 import CinematicIntro from "@/app/projects/future-marine-science/components/CinematicIntro";
 import ClosingPassage from "@/app/projects/future-marine-science/components/ClosingPassage";
 import EditorialStatement from "@/app/projects/future-marine-science/components/EditorialStatement";
@@ -64,7 +64,7 @@ export function FutureMarineSciencePage() {
         fontFamily: PETUNIA_BODY_FONT,
       }}
     >
-      {/* <AbyssalAtmosphere /> */}
+      <AbyssalAtmosphere />
       <Box component="main" sx={{ position: "relative", zIndex: 1 }}>
         {hasError ? (
           <Box sx={{ minHeight: "100svh", display: "grid", placeItems: "center", px: 3 }}>
