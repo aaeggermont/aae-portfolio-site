@@ -36,6 +36,7 @@ const montserrat = localFont({
   ],
   variable: "--font-montserrat",
   display: "swap",
+  preload: false,
 });
 
 /* IBM Plex Sans — Finding Nemo case study titles & subtitles. */
@@ -48,6 +49,7 @@ const ibmPlexSans = localFont({
   ],
   variable: "--font-ibm-plex-sans",
   display: "swap",
+  preload: false,
 });
 
 /* Inter — Automatic Seater operational persona cards; Spotify Music Groups Session body. */
@@ -87,6 +89,7 @@ const mavenPro = localFont({
   ],
   variable: "--font-maven-pro",
   display: "swap",
+  preload: false,
 });
 
 // Body text / fine UI / microcopy
@@ -100,6 +103,7 @@ const figtree = localFont({
   ],
   variable: "--font-figtree",
   display: "swap",
+  preload: false,
 });
 
 /* Satoshi — static cuts from `Fonts/WEB/fonts` (same as your design package), not Variable. */
@@ -118,6 +122,7 @@ const satoshi = localFont({
   ],
   variable: "--font-satoshi",
   display: "swap",
+  preload: false,
 });
 
 /* Source Sans 3 — static TTFs from `Source_Sans_3/static` in your Dropbox bundle.
@@ -143,6 +148,7 @@ const sourceSans3 = localFont({
   ],
   variable: "--font-source-sans-3",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
