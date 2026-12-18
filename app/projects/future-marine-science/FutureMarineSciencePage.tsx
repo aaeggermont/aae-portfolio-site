@@ -9,6 +9,7 @@ import AbyssalAtmosphere from "@/app/projects/future-marine-science/components/A
 import CinematicIntro from "@/app/projects/future-marine-science/components/CinematicIntro";
 import ClosingPassage from "@/app/projects/future-marine-science/components/ClosingPassage";
 import EditorialStatement from "@/app/projects/future-marine-science/components/EditorialStatement";
+import FinalPassage from "@/app/projects/future-marine-science/components/FinalPassage";
 import NarrativeClose from "@/app/projects/future-marine-science/components/NarrativeClose";
 import HeroSection from "@/app/projects/future-marine-science/components/HeroSection";
 import OpeningPassage from "@/app/projects/future-marine-science/components/OpeningPassage";
@@ -97,6 +98,7 @@ export function FutureMarineSciencePage() {
             {project.narrativeClose ? (
               <NarrativeClose narrative={project.narrativeClose} />
             ) : null}
+            <FinalPassage />
           </>
         ) : (
           <Box sx={{ minHeight: "100svh" }} />
