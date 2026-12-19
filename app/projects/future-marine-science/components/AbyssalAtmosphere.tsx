@@ -3,40 +3,194 @@
 import Box from "@mui/material/Box";
 import { keyframes } from "@mui/system";
 
-import AbyssalParticles from "@/app/projects/future-marine-science/components/AbyssalParticles";
 import { petuniaColor } from "@/app/projects/future-marine-science/theme";
+import { useResponsive } from "@/lib/responsive/ResponsiveQueryProvider";
 
-const breathe = keyframes`
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+type Speck = {
+  x: number;
+  y: number;
+  radius: number;
+  alpha: number;
+  cyan: boolean;
+};
+
+const seeded = (seed: number) => {
+  let state = seed;
+  return () => {
+    state = (state * 1664525 + 1013904223) % 4294967296;
+    return state / 4294967296;
+  };
+};
+
+function buildSpecks(count: number, seed: number, tile: number, minRadius: number, maxRadius: number): Speck[] {
+  const random = seeded(seed);
+  return Array.from({ length: count }, () => ({
+    x: Math.round(random() * tile),
+    y: Math.round(random() * tile),
+    radius: Number((minRadius + random() * (maxRadius - minRadius)).toFixed(2)),
+    alpha: Number((0.18 + random() * 0.42).toFixed(2)),
+    cyan: random() > 0.7,
+  }));
+}
+
+/** Tiles of different sizes so the repeat is hard to spot. */
+function snowLayer(specks: Speck[]) {
+  return specks
+    .map(({ x, y, radius, alpha, cyan }) => {
+      const color = cyan ? petuniaColor("cyan", alpha) : petuniaColor("pearl", alpha);
+      return `radial-gradient(circle at ${x}px ${y}px, ${color} 0, ${color} ${radius}px, transparent ${radius + 0.8}px)`;
+    })
+    .join(", ");
+}
+
+const FINE_TILE = 613;
+const MID_TILE = 433;
+const NEAR_TILE = 701;
+const FINE_SNOW = snowLayer(buildSpecks(46, 20261212, FINE_TILE, 0.45, 0.9));
+const MID_SNOW = snowLayer(buildSpecks(14, 8419, MID_TILE, 0.9, 1.5));
+const NEAR_SNOW = snowLayer(buildSpecks(9, 5521, NEAR_TILE, 1.3, 2.1));
+
+/** Large out-of-focus specks, placed across the whole screen. */
+const BOKEH = [
+  { x: 18, y: 22, size: 34, alpha: 0.07 },
+  { x: 74, y: 14, size: 22, alpha: 0.06 },
+  { x: 36, y: 58, size: 46, alpha: 0.05 },
+  { x: 86, y: 48, size: 18, alpha: 0.08 },
+  { x: 12, y: 78, size: 26, alpha: 0.06 },
+  { x: 62, y: 86, size: 38, alpha: 0.05 },
+]
+  .map(
+    ({ x, y, size, alpha }) =>
+      `radial-gradient(circle ${size}px at ${x}% ${y}%, hsl(190 60% 55% / ${alpha}) 0, hsl(190 60% 55% / ${alpha * 0.6}) 62%, transparent 100%)`,
+  )
+  .join(", ");
+
+/** Sunlit water from the references: blue at the core, teal at the edge of the cone. */
+const shaft = (alpha: number) => `hsl(197 62% 40% / ${alpha})`;
+const shaftEdge = (alpha: number) => `hsl(186 55% 30% / ${alpha})`;
+
+/** Room on each side so the sway never shows an edge. */
+const SWAY_MARGIN = 24;
+
+const sink = (tile: number) => keyframes`
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, ${tile}px, 0); }
 `;
 
-const driftA = keyframes`
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3%, -2%, 0) scale(1.08); }
+const sway = (distance: number) => keyframes`
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(${-distance}px, 0, 0); }
+  75% { transform: translate3d(${distance}px, 0, 0); }
 `;
 
-const driftB = keyframes`
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.06); }
-  50% { transform: translate3d(-2.5%, 2%, 0) scale(1); }
+const bokehDrift = keyframes`
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+  50% { transform: translate3d(-16px, -26px, 0); opacity: 0.7; }
 `;
 
-const driftC = keyframes`
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.02); }
-  50% { transform: translate3d(1.5%, 2.5%, 0) scale(1.1); }
+const shimmer = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
 `;
 
-const MURK =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23m)'/%3E%3C/svg%3E\")";
+const fadeIn = keyframes`
+  from { opacity: 0; }
+`;
 
-const GRAIN =
-  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E\")";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
+
+const layerSx = {
+  position: "absolute",
+  inset: 0,
+} as const;
+
+type SnowProps = {
+  image: string;
+  tile: number;
+  offset?: [number, number];
+  opacity: number;
+  /** Seconds to sink one tile. */
+  sinkSeconds: number;
+  swaySeconds: number;
+  swayDistance: number;
+  animated: boolean;
+  fadeInSeconds?: number;
+};
+
+function Snow({
+  image,
+  tile,
+  offset = [0, 0],
+  opacity,
+  sinkSeconds,
+  swaySeconds,
+  swayDistance,
+  animated,
+  fadeInSeconds,
+}: SnowProps) {
+  const [offsetX, offsetY] = offset;
+
+  if (!animated) {
+    return (
+      <Box
+        sx={{
+          ...layerSx,
+          opacity,
+          backgroundImage: image,
+          backgroundSize: `${tile}px ${tile}px`,
+          backgroundPosition: `${offsetX}px ${offsetY}px`,
+        }}
+      />
+    );
+  }
+
+  return (
+    <Box
+      sx={{
+        position: "absolute",
+        top: 0,
+        bottom: 0,
+        left: -SWAY_MARGIN,
+        right: -SWAY_MARGIN,
+        willChange: "transform",
+        animation: `${sway(swayDistance)} ${swaySeconds}s ease-in-out infinite`,
+        [REDUCED_MOTION]: { animation: "none" },
+      }}
+    >
+      <Box
+        sx={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: -tile,
+          bottom: 0,
+          opacity,
+          backgroundImage: image,
+          backgroundSize: `${tile}px ${tile}px`,
+          backgroundPosition: `${offsetX + SWAY_MARGIN}px ${offsetY}px`,
+          willChange: "transform",
+          animation: [
+            `${sink(tile)} ${sinkSeconds}s linear infinite`,
+            fadeInSeconds ? `${fadeIn} ${fadeInSeconds}s ease-out` : null,
+          ]
+            .filter(Boolean)
+            .join(", "),
+          [REDUCED_MOTION]: { animation: "none" },
+        }}
+      />
+    </Box>
+  );
+}
 
 /**
  * Fixed water column behind the case study. Decorative only.
- * Drift timings are intentionally very slow.
+ * Gradients only, no filters or blend modes. Phones and tablets get a still
+ * picture; desktop adds slow drift by moving pre-painted layers.
  */
 export default function AbyssalAtmosphere() {
+  const { isDesktopOrLaptop } = useResponsive();
+  const animated = isDesktopOrLaptop;
+
   return (
     <Box
       aria-hidden
@@ -46,107 +200,81 @@ export default function AbyssalAtmosphere() {
         inset: 0,
         zIndex: 0,
         overflow: "hidden",
-        "@media (prefers-reduced-motion: reduce)": {
-          "& [data-abyss-motion]": {
-            animation: "none",
-          },
-        },
+        bgcolor: petuniaColor("void"),
       }}
     >
       <Box
         sx={{
-          position: "absolute",
-          inset: 0,
-          background: `linear-gradient(180deg, ${petuniaColor("abyss")} 0%, ${petuniaColor("deep", 0.9)} 46%, ${petuniaColor("abyss")} 100%)`,
-        }}
-      />
-      <Box
-        data-abyss-motion=""
-        sx={{
-          position: "absolute",
-          top: "-26%",
-          left: "50%",
-          height: "82vh",
-          width: "130vw",
-          transform: "translateX(-50%)",
-          borderRadius: "50%",
-          filter: "blur(140px)",
-          animation: `${breathe} 42s ease-in-out infinite`,
-          background: `radial-gradient(ellipse at 50% 50%, ${petuniaColor("slate", 0.34)}, ${petuniaColor("deep", 0.3)} 44%, transparent 74%)`,
-        }}
-      />
-      <Box
-        data-abyss-motion=""
-        sx={{
-          position: "absolute",
-          left: "-22%",
-          top: "18%",
-          height: "70vh",
-          width: "78vw",
-          borderRadius: "50%",
-          opacity: 0.7,
-          filter: "blur(170px)",
-          animation: `${driftA} 96s ease-in-out infinite`,
-          background: `radial-gradient(ellipse at 50% 50%, ${petuniaColor("deep", 0.9)}, transparent 70%)`,
-        }}
-      />
-      <Box
-        data-abyss-motion=""
-        sx={{
-          position: "absolute",
-          right: "-26%",
-          bottom: "-14%",
-          height: "78vh",
-          width: "72vw",
-          borderRadius: "50%",
-          opacity: 0.6,
-          filter: "blur(180px)",
-          animation: `${driftB} 128s ease-in-out infinite`,
-          background: `radial-gradient(ellipse at 50% 50%, ${petuniaColor("cyan", 0.1)}, ${petuniaColor("slate", 0.16)} 48%, transparent 74%)`,
-        }}
-      />
-      <Box
-        data-abyss-motion=""
-        sx={{
-          position: "absolute",
-          left: "30%",
-          top: "52%",
-          height: "60vh",
-          width: "60vw",
-          borderRadius: "50%",
-          opacity: 0.5,
-          filter: "blur(190px)",
-          animation: `${driftC} 152s ease-in-out infinite`,
-          background: `radial-gradient(ellipse at 50% 50%, ${petuniaColor("slate", 0.28)}, transparent 72%)`,
-        }}
-      />
-      <Box
-        data-abyss-motion=""
-        sx={{
-          position: "absolute",
-          inset: "-8%",
-          opacity: 0.16,
-          mixBlendMode: "soft-light",
-          backgroundImage: MURK,
-          backgroundSize: "620px 620px",
-          animation: `${driftC} 152s ease-in-out infinite`,
-        }}
-      />
-      <AbyssalParticles />
-      <Box
-        sx={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(ellipse at 50% 44%, transparent 34%, ${petuniaColor("abyss", 0.78)} 100%)`,
+          ...layerSx,
+          background: `linear-gradient(180deg, ${petuniaColor("abyss")} 0%, ${petuniaColor("abyss", 0.9)} 40%, ${petuniaColor("void")} 100%)`,
         }}
       />
       <Box
         sx={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.055,
-          mixBlendMode: "overlay",
-          backgroundImage: GRAIN,
+          ...layerSx,
+          background: [
+            `radial-gradient(ellipse 34% 10% at 50% 0%, ${petuniaColor("cyan", 0.16)} 0%, transparent 100%)`,
+            `radial-gradient(ellipse 48% 52% at 50% 4%, ${shaft(0.42)} 0%, ${shaft(0.16)} 48%, transparent 100%)`,
+            `radial-gradient(ellipse 85% 78% at 50% 10%, ${shaftEdge(0.3)} 0%, ${petuniaColor("deep", 0.3)} 50%, transparent 100%)`,
+          ].join(", "),
+          ...(animated
+            ? {
+                willChange: "opacity",
+                animation: `${shimmer} 16s ease-in-out infinite`,
+                [REDUCED_MOTION]: { animation: "none" },
+              }
+            : null),
+        }}
+      />
+      <Snow
+        image={FINE_SNOW}
+        tile={FINE_TILE}
+        opacity={0.8}
+        sinkSeconds={200}
+        swaySeconds={26}
+        swayDistance={6}
+        animated={animated}
+      />
+      <Snow
+        image={MID_SNOW}
+        tile={MID_TILE}
+        offset={[137, 61]}
+        opacity={0.7}
+        sinkSeconds={90}
+        swaySeconds={18}
+        swayDistance={10}
+        animated={animated}
+      />
+      {animated ? (
+        <Snow
+          image={NEAR_SNOW}
+          tile={NEAR_TILE}
+          offset={[59, 211]}
+          opacity={0.55}
+          sinkSeconds={64}
+          swaySeconds={12}
+          swayDistance={14}
+          animated
+          fadeInSeconds={2.4}
+        />
+      ) : null}
+      <Box
+        sx={{
+          ...layerSx,
+          backgroundImage: BOKEH,
+          ...(animated
+            ? {
+                willChange: "transform, opacity",
+                animation: `${bokehDrift} 48s ease-in-out infinite`,
+                [REDUCED_MOTION]: { animation: "none" },
+              }
+            : null),
+        }}
+      />
+      <Box
+        sx={{
+          ...layerSx,
+          background: `radial-gradient(ellipse 110% 85% at 50% 30%, transparent 40%, ${petuniaColor("void", 0.88)} 100%)`,
         }}
       />
     </Box>

@@ -16,6 +16,8 @@ const EDGE_DISSOLVE_MASK = [
 ].join(", ");
 
 const REVEAL_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const IMAGE_FADE_START = 0.08;
+const IMAGE_FADE_END = 0.32;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,6 +42,12 @@ function frameScrollProgress(frame: HTMLElement) {
   if (travel <= 0) return 0;
   const progress = (viewHeight - top) / travel;
   return Math.min(1, Math.max(0, progress));
+}
+
+function mapProgressToOpacity(progress: number) {
+  if (progress <= IMAGE_FADE_START) return 0;
+  if (progress >= IMAGE_FADE_END) return 1;
+  return (progress - IMAGE_FADE_START) / (IMAGE_FADE_END - IMAGE_FADE_START);
 }
 
 type CinematicIntroProps = {
@@ -83,17 +91,20 @@ export default function CinematicIntro({ still }: CinematicIntroProps) {
 
     const clear = () => {
       layer.style.transform = "";
+      layer.style.opacity = "";
     };
 
     const update = () => {
       frameId = 0;
       if (motionQuery.matches) {
         clear();
+        layer.style.opacity = "1";
         return;
       }
       const progress = frameScrollProgress(frame);
       const translate = -4 + progress * 8;
       layer.style.transform = `translateY(${translate}%)`;
+      layer.style.opacity = `${mapProgressToOpacity(progress)}`;
     };
 
     const onScrollOrResize = () => {
@@ -170,8 +181,10 @@ export default function CinematicIntro({ still }: CinematicIntroProps) {
               right: 0,
               top: "-5%",
               bottom: "-5%",
+              opacity: 0,
               "@media (prefers-reduced-motion: reduce)": {
                 transform: "none",
+                opacity: 1,
               },
             }}
           >

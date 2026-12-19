@@ -79,6 +79,8 @@
     align-items: flex-start;
     justify-content: center;
     justify-self: start;
+    /* Same inset as Navigation on the right, so the logo clears the start of the rule. */
+    padding-left: 3rem;
 
     .logo_stack {
       display: flex;
@@ -105,6 +107,7 @@
       height: auto;
       align-items: center;
       justify-self: center;
+      padding-left: 0;
     }
   }
 

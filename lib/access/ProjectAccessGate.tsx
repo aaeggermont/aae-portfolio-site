@@ -441,6 +441,7 @@ export default function ProjectAccessGate({
     !accessCodeAllowed;
 
   const gateReady = accessCodeStatusReady && !visibilityLoading;
+  const isPublic = !visibilityLoading && visibility === "public";
 
   const sessionDialog = (
     <SessionAccessDialog
@@ -450,7 +451,7 @@ export default function ProjectAccessGate({
     />
   );
 
-  if (loading || !gateReady || accessPending) {
+  if (!isPublic && (loading || !gateReady || accessPending)) {
     const verifyingOnly = accessPending && !loading && gateReady;
 
     return (
